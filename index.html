@@ -4,18 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>หน่วยราชการในพระองค์ 801</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap)" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['"Noto Sans Thai"', '"Prompt"', 'sans-serif'],
-            display: ['"Prompt"', '"Noto Sans Thai"', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+            display: ['"Prompt"', '"Noto Sans Thai"', 'sans-serif']
           },
           colors: {
             obsidian: {
@@ -27,1175 +26,281 @@
             },
             royal: {
               300: '#e6c97a',
-              400: '#d4b15c',
-              500: '#c8a24a',
-              600: '#9e7d32'
+              400: '#d4b056',
+              500: '#b8923a'
             }
           }
         }
       }
     };
   </script>
-  <style>
-    body {
-      background-color: #0b0e13;
-      color: #f1f5f9;
-      font-family: 'Noto Sans Thai', 'Prompt', sans-serif;
-    }
-    .gold-glow {
-      box-shadow: 0 0 40px rgba(200, 162, 74, 0.14);
-    }
-    select[multiple] option:checked {
-      background: linear-gradient(0deg, #c8a24a 0%, #c8a24a 100%);
-      color: #0b0e13;
-      font-weight: 600;
-    }
-  </style>
 </head>
-<body class="min-h-screen bg-obsidian-950 text-slate-100 antialiased selection:bg-royal-500 selection:text-obsidian-950">
+<body class="bg-obsidian-950 text-white font-sans min-h-screen selection:bg-royal-400 selection:text-obsidian-950">
 
-  <!-- =====================================================================
-       หน้าแรก (LANDING GATE)
-       ===================================================================== -->
-  <section id="landing-gate" class="min-h-screen flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(200,162,74,0.13),transparent_60%)]"></div>
-
-    <div class="relative z-10 w-full max-w-xl rounded-2xl bg-obsidian-900/95 border border-royal-500/35 p-8 sm:p-12 text-center gold-glow">
-      <div class="mx-auto mb-6 h-16 w-16 rounded-2xl bg-obsidian-850 border border-royal-500/40 flex items-center justify-center">
-        <svg class="w-8 h-8 text-royal-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5.25-3.4 9.9-8 11-4.6-1.1-8-5.75-8-11V7l8-4z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8m-4-4h8" />
-        </svg>
+  <!-- หน้าต้อนรับ -->
+  <div id="welcome-screen" class="min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-md rounded-2xl bg-obsidian-900 border border-white/10 p-8 text-center shadow-2xl">
+      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/5 border border-royal-400/40 text-royal-300 text-2xl font-bold">
+        +
       </div>
-
-      <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-wide text-royal-300 mb-8">
+      <p class="text-xs tracking-widest text-royal-300 uppercase mb-2">Royal Service Portal</p>
+      <h1 class="font-display text-2xl font-bold tracking-wide text-white mb-2">
         หน่วยราชการในพระองค์ 801
       </h1>
-
+      <p class="text-sm text-slate-400 mb-7">
+        ระบบศูนย์กลางข้อมูล การปฏิบัติงาน และรายงานสถานการณ์
+      </p>
       <button
         id="enter-site-btn"
         type="button"
-        onclick="enterWebsite()"
-        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-royal-500 to-royal-400 text-obsidian-950 font-bold text-base shadow-lg hover:from-royal-400 hover:to-royal-300 active:scale-[0.99] transition cursor-pointer"
+        class="w-full rounded-xl bg-royal-400 hover:bg-royal-300 active:scale-[0.99] text-obsidian-950 font-bold py-3.5 px-6 transition cursor-pointer shadow-lg"
       >
-        <span>เข้าสู่เว็บไซต์</span>
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-        </svg>
+        เข้าสู่เว็บไซต์ &rarr;
       </button>
     </div>
-  </section>
-
-  <!-- =====================================================================
-       ระบบหลักภายในเว็บไซต์ (MAIN PORTAL)
-       ===================================================================== -->
-  <div id="main-portal" class="hidden min-h-screen flex flex-col">
-    <!-- แถบนำทางด้านบน -->
-    <header class="sticky top-0 z-30 bg-obsidian-900/95 backdrop-blur border-b border-obsidian-700">
-      <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex items-center justify-between">
-          <button type="button" onclick="switchTab('lookup')" class="flex items-center gap-3 text-left cursor-pointer">
-            <div class="h-10 w-10 rounded-xl bg-obsidian-850 border border-royal-500/40 flex items-center justify-center text-royal-400 font-bold font-display">
-              801
-            </div>
-            <div>
-              <div class="font-bold font-display text-royal-300 text-sm sm:text-base">หน่วยราชการในพระองค์ 801</div>
-              <div class="text-xs text-slate-400">ระบบตรวจสอบคะแนนและรายงานการปฏิบัติหน้าที่</div>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onclick="returnToLanding()"
-            class="lg:hidden text-xs px-3 py-1.5 rounded-lg bg-obsidian-850 border border-obsidian-700 text-slate-300 hover:text-royal-300 cursor-pointer"
-          >
-            หน้าแรก
-          </button>
+  </div>
+  <!-- หน้าหลัก (ซ่อนไว้จนกว่าจะกดเข้าสู่เว็บไซต์) -->
+  <div id="main-app" class="hidden min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 bg-obsidian-900/95 backdrop-blur border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-royal-400/15 border border-royal-400/40 flex items-center justify-center text-royal-300 font-bold">
+            801
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base sm:text-lg text-white leading-tight">
+              หน่วยราชการในพระองค์ 801
+            </h2>
+            <p class="text-xs text-slate-400">ระบบบริหารงานและรายงานกลาง</p>
+          </div>
         </div>
-
-        <nav class="flex flex-wrap items-center gap-2">
-          <button
-            id="nav-lookup"
-            type="button"
-            onclick="switchTab('lookup')"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-royal-500 text-obsidian-950 inline-flex items-center gap-1.5"
-          >
-            ตรวจสอบคะแนน
-          </button>
-          <button
-            id="nav-report"
-            type="button"
-            onclick="switchTab('report')"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-obsidian-850 text-slate-200 border border-obsidian-700 hover:border-royal-500/50 inline-flex items-center gap-1.5"
-          >
-            ระบบรายงานการปฏิบัติหน้าที่
-          </button>
-          <button
-            id="nav-admin"
-            type="button"
-            onclick="openAdminTabOrModal()"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-obsidian-850 text-slate-200 border border-obsidian-700 hover:border-royal-500/50 inline-flex items-center gap-1.5"
-          >
-            <span>ระบบผู้ดูแล</span>
-            <span id="pending-badge" class="hidden px-1.5 py-0.5 text-[11px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono">0</span>
-          </button>
-          <button
-            id="nav-contact"
-            type="button"
-            onclick="switchTab('contact')"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-obsidian-850 text-slate-200 border border-obsidian-700 hover:border-royal-500/50 inline-flex items-center gap-1.5"
-          >
-            ติดต่อเรา
-          </button>
-          <button
-            type="button"
-            onclick="returnToLanding()"
-            class="hidden lg:inline-flex px-3 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 cursor-pointer"
-          >
-            หน้าแรก
-          </button>
-        </nav>
+        <button
+          id="back-welcome-btn"
+          type="button"
+          class="text-xs px-3 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-white/10 transition"
+        >
+          หน้าแรก
+        </button>
       </div>
+      <!-- แถบแท็บเมนู -->
+      <nav class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+        <button
+          type="button"
+          data-tab-trigger="overview"
+          class="tab-btn active px-4 py-2 rounded-lg text-sm font-medium bg-royal-400 text-obsidian-950 transition whitespace-nowrap"
+        >
+          ภาพรวมหน่วยงาน
+        </button>
+        <button
+          type="button"
+          data-tab-trigger="reports"
+          class="tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-obsidian-800 text-slate-300 hover:bg-obsidian-700 transition whitespace-nowrap"
+        >
+          ระบบรายงาน
+        </button>
+        <button
+          type="button"
+          data-tab-trigger="submit"
+          class="tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-obsidian-800 text-slate-300 hover:bg-obsidian-700 transition whitespace-nowrap"
+        >
+          ส่งรายงานใหม่
+        </button>
+      </nav>
     </header>
-
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
-
-      <!-- =================================================================
-           1. ระบบตรวจสอบคะแนน
-           ================================================================= -->
-      <section id="section-lookup" class="space-y-6">
-        <div class="rounded-2xl bg-obsidian-900 border border-obsidian-700 p-6 sm:p-8">
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-royal-300 mb-2">ระบบตรวจสอบคะแนน</h2>
-          <p class="text-sm text-slate-400 mb-6">
-            ค้นหาข้อมูลและคะแนนการปฏิบัติหน้าที่ของข้าราชการในพระองค์จากเลขประจำตัวในระบบ
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+      <!-- แท็บ 1: ภาพรวม -->
+      <section data-tab-panel="overview" class="space-y-4">
+        <div class="rounded-2xl bg-obsidian-900 border border-white/10 p-6">
+          <h3 class="font-display text-lg font-bold text-royal-300 mb-2">ยินดีต้อนรับเข้าสู่ระบบปฏิบัติการ</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            ศูนย์ประสานงานและติดตามสถานะการปฏิบัติหน้าที่ หน่วยราชการในพระองค์ 801 สามารถตรวจสอบสถานะรายงานและส่งข้อมูลเพิ่มเติมได้จากเมนูด้านบน
           </p>
-
-          <form id="lookup-form" onsubmit="handleLookupSubmit(event)" class="flex flex-col sm:flex-row gap-3">
-            <input
-              id="lookup-id-input"
-              type="text"
-              inputmode="numeric"
-              autocomplete="off"
-              required
-              placeholder="กรอกเลขประจำตัว"
-              class="flex-1 px-4 py-3 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-base font-mono text-white tracking-widest"
-            />
-            <button
-              type="submit"
-              class="px-6 py-3 rounded-xl bg-royal-500 hover:bg-royal-400 text-obsidian-950 font-bold text-sm sm:text-base transition cursor-pointer"
-            >
-              ค้นหาข้อมูล
-            </button>
-          </form>
-
-          <div id="lookup-feedback" class="mt-4 hidden rounded-xl p-4 text-sm border"></div>
         </div>
 
-        <div id="lookup-result" class="hidden rounded-2xl bg-obsidian-900 border border-royal-500/35 p-6 sm:p-8 space-y-6">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-obsidian-700">
-            <div>
-              <div class="text-xs font-mono text-royal-400 mb-1">เลขประจำตัว: <span id="res-code" class="font-bold"></span></div>
-              <h3 id="res-fullname" class="font-display text-2xl font-bold text-white"></h3>
-              <div id="res-rank-or-c" class="text-sm text-royal-300 font-medium mt-1"></div>
-            </div>
-            <div class="rounded-2xl bg-obsidian-950 border border-royal-500/40 px-6 py-4 text-center md:text-right">
-              <div class="text-xs text-slate-400">คะแนนรวมทั้งหมด</div>
-              <div id="res-points" class="text-3xl font-bold text-royal-400 font-mono mt-0.5">0</div>
-              <div id="res-history-summary" class="text-xs text-slate-400 font-mono mt-1"></div>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-obsidian-900 border border-white/10 p-5">
+            <p class="text-xs text-slate-400">สถานะระบบ</p>
+            <p class="mt-1 text-lg font-bold text-emerald-400">พร้อมปฏิบัติการ</p>
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4">
-              <div class="text-xs text-slate-400 mb-1">หน่วยงาน</div>
-              <div id="res-agency" class="font-semibold text-white"></div>
-            </div>
-            <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4">
-              <div class="text-xs text-slate-400 mb-1">สังกัด</div>
-              <div id="res-affiliation" class="font-semibold text-white"></div>
-            </div>
+          <div class="rounded-xl bg-obsidian-900 border border-white/10 p-5">
+            <p class="text-xs text-slate-400">รหัสหน่วย</p>
+            <p class="mt-1 text-lg font-bold text-royal-300">ROYAL-801</p>
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4">
-              <div class="text-xs text-royal-400 font-semibold mb-1.5">เครื่องราชอิสริยาภรณ์</div>
-              <div id="res-decorations" class="text-slate-200 leading-relaxed"></div>
-            </div>
-            <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4">
-              <div class="text-xs text-royal-400 font-semibold mb-1.5">เหรียญราชอิสริยาภรณ์ / เหรียญบำเหน็จในพระองค์พระมหากษัตริย์</div>
-              <div id="res-royal-medals" class="text-slate-200 leading-relaxed"></div>
-            </div>
-            <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4">
-              <div class="text-xs text-royal-400 font-semibold mb-1.5">เหรียญบำเหน็จกล้าหาญ</div>
-              <div id="res-bravery-medals" class="text-slate-200 leading-relaxed"></div>
-            </div>
-            <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4">
-              <div class="text-xs text-royal-400 font-semibold mb-1.5">เหรียญบำเหน็จในราชการ</div>
-              <div id="res-service-medals" class="text-slate-200 leading-relaxed"></div>
-            </div>
+          <div class="rounded-xl bg-obsidian-900 border border-white/10 p-5">
+            <p class="text-xs text-slate-400">จำนวนรายงานทั้งหมด</p>
+            <p id="stat-total-reports" class="mt-1 text-lg font-bold text-white">0 รายการ</p>
           </div>
+        </div>
+      </section>
+      <!-- แท็บ 2: รายการรายงาน -->
+      <section data-tab-panel="reports" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-lg font-bold text-white">รายการรายงานทั้งหมด</h3>
+          <span class="text-xs text-slate-400">อัปเดตสถานะได้ทันที</span>
+        </div>
+        <div id="reports-list" class="space-y-3"></div>
+      </section>
 
+      <!-- แท็บ 3: ส่งรายงานใหม่ -->
+      <section data-tab-panel="submit" class="hidden">
+        <form id="new-report-form" class="rounded-2xl bg-obsidian-900 border border-white/10 p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold text-royal-300">บันทึกและส่งรายงานใหม่</h3>
           <div>
-            <h4 class="text-sm font-bold text-royal-300 mb-3">ประวัติการปฏิบัติหน้าที่และคะแนนที่อนุมัติ</h4>
-            <div id="res-history" class="space-y-2.5"></div>
+            <label class="block text-xs text-slate-300 mb-1.5">หัวข้อรายงาน</label>
+            <input
+              id="report-title"
+              type="text"
+              required
+              placeholder="ระบุหัวข้อการปฏิบัติงาน..."
+              class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-royal-400"
+            />
           </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           2. ระบบรายงานการปฏิบัติหน้าที่
-           ================================================================= -->
-      <section id="section-report" class="hidden space-y-6">
-        <div class="rounded-2xl bg-obsidian-900 border border-obsidian-700 p-6 sm:p-8">
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-royal-300 mb-2">ระบบรายงานการปฏิบัติหน้าที่</h2>
-          <p class="text-sm text-slate-400 mb-6">
-            กรอกข้อมูลการปฏิบัติหน้าที่และแนบภาพหลักฐานเพื่อส่งเข้าสู่คิวรอผู้ดูแลตรวจสอบและอนุมัติคะแนน
-          </p>
-
-          <form id="duty-report-form" onsubmit="handleDutyReportSubmit(event)" class="space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="rep-code" class="block text-xs font-semibold text-slate-300 mb-1.5">เลขประจำตัว *</label>
-                <input
-                  id="rep-code"
-                  type="text"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  required
-                  placeholder="กรอกเลขประจำตัว"
-                  class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm font-mono text-white"
-                />
-              </div>
-              <div>
-                <label for="rep-fullname" class="block text-xs font-semibold text-slate-300 mb-1.5">ชื่อ - นามสกุล *</label>
-                <input
-                  id="rep-fullname"
-                  type="text"
-                  required
-                  placeholder="กรอกชื่อ - นามสกุล"
-                  class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="rep-description" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                คำอธิบายการปฏิบัติหน้าที่ *
-              </label>
-              <textarea
-                id="rep-description"
-                rows="3"
-                required
-                placeholder="ระบุคำอธิบายว่างานอะไรที่ส่งรายงานมา"
-                class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-              ></textarea>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <label for="rep-date" class="block text-xs font-semibold text-slate-300 mb-1.5">วันที่ปฏิบัติงาน *</label>
-                <input
-                  id="rep-date"
-                  type="date"
-                  required
-                  class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-                />
-              </div>
-              <div>
-                <label for="rep-start" class="block text-xs font-semibold text-slate-300 mb-1.5">เวลาเริ่ม *</label>
-                <input
-                  id="rep-start"
-                  type="time"
-                  required
-                  class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-                />
-              </div>
-              <div>
-                <label for="rep-end" class="block text-xs font-semibold text-slate-300 mb-1.5">เวลาสิ้นสุด *</label>
-                <input
-                  id="rep-end"
-                  type="time"
-                  required
-                  class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="rep-evidence" class="block text-xs font-semibold text-slate-300 mb-1.5">ภาพหลักฐาน *</label>
-              <input
-                id="rep-evidence"
-                type="file"
-                accept="image/*"
-                required
-                onchange="handleEvidenceFileChange(event)"
-                class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-slate-300 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-royal-500 file:text-obsidian-950 hover:file:bg-royal-400 cursor-pointer"
-              />
-              <div id="rep-evidence-preview-wrap" class="mt-3 hidden">
-                <img id="rep-evidence-preview" src="" alt="ตัวอย่างภาพหลักฐาน" class="max-h-56 rounded-xl border border-obsidian-700 object-contain bg-obsidian-950" />
-              </div>
-            </div>
-
-            <div id="report-feedback" class="hidden rounded-xl p-4 text-sm border"></div>
-
-            <div class="pt-1">
-              <button
-                type="submit"
-                class="w-full sm:w-auto px-7 py-3 rounded-xl bg-royal-500 hover:bg-royal-400 text-obsidian-950 font-bold text-sm sm:text-base transition cursor-pointer"
-              >
-                ยืนยันการส่งรายงาน
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           3. ระบบผู้ดูแล (ADMIN PORTAL)
-           ================================================================= -->
-      <section id="section-admin" class="hidden space-y-6">
-        <div id="admin-locked-card" class="rounded-2xl bg-obsidian-900 border border-obsidian-700 p-8 text-center space-y-4">
-          <h2 class="font-display text-xl font-bold text-royal-300">ระบบผู้ดูแล</h2>
-          <p class="text-sm text-slate-400">กรุณาเข้าสู่ระบบผู้ดูแลเพื่อตรวจสอบคำขออนุมัติคะแนนและจัดการข้อมูลข้าราชการ</p>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1.5">รายละเอียด</label>
+            <textarea
+              id="report-detail"
+              rows="3"
+              required
+              placeholder="ระบุรายละเอียดเหตุการณ์หรือการดำเนินงาน..."
+              class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-royal-400"
+            ></textarea>
+          </div>
           <button
-            type="button"
-            onclick="openAdminLoginModal()"
-            class="px-6 py-2.5 rounded-xl bg-royal-500 hover:bg-royal-400 text-obsidian-950 font-bold text-sm cursor-pointer"
+            type="submit"
+            class="w-full sm:w-auto rounded-xl bg-royal-400 hover:bg-royal-300 text-obsidian-950 font-bold text-sm px-6 py-3 transition cursor-pointer"
           >
-            เข้าสู่ระบบผู้ดูแล
+            บันทึกรายงาน
           </button>
-        </div>
-
-        <div id="admin-workspace" class="hidden space-y-6">
-          <div class="rounded-2xl bg-obsidian-900 border border-obsidian-700 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <h2 class="font-display text-xl sm:text-2xl font-bold text-royal-300">ระบบผู้ดูแล</h2>
-              <p class="text-sm text-slate-400">อนุมัติหรือปฏิเสธรายงาน กำหนดคะแนน และจัดการตำแหน่ง ยศ ระดับ C เครื่องราชอิสริยาภรณ์ และเหรียญราชอิสริยาภรณ์</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onclick="openPersonnelModal(null)"
-                class="px-4 py-2.5 rounded-xl bg-royal-500 hover:bg-royal-400 text-obsidian-950 font-bold text-sm transition cursor-pointer"
-              >
-                + เพิ่มข้าราชการ
-              </button>
-              <button
-                type="button"
-                onclick="logoutAdmin()"
-                class="px-4 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-slate-200 text-sm font-semibold transition cursor-pointer"
-              >
-                ออกจากระบบผู้ดูแล
-              </button>
-            </div>
-          </div>
-
-          <!-- คำขอรายงานการปฏิบัติหน้าที่รออนุมัติ -->
-          <div class="rounded-2xl bg-obsidian-900 border border-obsidian-700 p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display text-lg font-bold text-white">คำขอรายงานการปฏิบัติหน้าที่</h3>
-              <span id="admin-pending-count" class="text-xs font-mono px-3 py-1 rounded-full bg-obsidian-850 border border-obsidian-700 text-royal-300">0 รายการรออนุมัติ</span>
-            </div>
-            <div id="admin-reports-list" class="space-y-4"></div>
-          </div>
-
-          <!-- ทะเบียนข้าราชการและจัดการคะแนน / ตำแหน่ง / ยศ / ระดับ C -->
-          <div class="rounded-2xl bg-obsidian-900 border border-obsidian-700 p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <h3 class="font-display text-lg font-bold text-white">ทะเบียนข้าราชการในพระองค์</h3>
-              <input
-                id="admin-search-input"
-                type="text"
-                oninput="renderAdminPersonnelTable()"
-                placeholder="ค้นหาเลขประจำตัว ชื่อ หน่วยงาน หรือยศ..."
-                class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-xs sm:text-sm text-white"
-              />
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead>
-                  <tr class="border-b border-obsidian-700 text-slate-400">
-                    <th class="py-3 px-3">เลขประจำตัว</th>
-                    <th class="py-3 px-3">ชื่อ - นามสกุล</th>
-                    <th class="py-3 px-3">ประเภท / ยศ / ระดับ C</th>
-                    <th class="py-3 px-3">ตำแหน่ง / หน่วยงาน</th>
-                    <th class="py-3 px-3 text-right">คะแนนรวม</th>
-                    <th class="py-3 px-3 text-right">จัดการ</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-personnel-tbody" class="divide-y divide-obsidian-800"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+        </form>
       </section>
-
-      <!-- =================================================================
-           4. ติดต่อเรา (CONTACT / DISCORD)
-           ================================================================= -->
-      <section id="section-contact" class="hidden space-y-6">
-        <div class="rounded-2xl bg-obsidian-900 border border-obsidian-700 p-6 sm:p-8 text-center max-w-2xl mx-auto space-y-5">
-          <div class="mx-auto h-14 w-14 rounded-2xl bg-obsidian-850 border border-royal-500/40 flex items-center justify-center text-royal-400">
-            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-            </svg>
-          </div>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-royal-300">ติดต่อเรา</h2>
-          <p class="text-sm text-slate-400">
-            ติดต่อประสานงานและสอบถามข้อมูลเพิ่มเติมผ่านช่องทาง Discord ทางการของหน่วยราชการในพระองค์ 801
-          </p>
-          <div class="pt-2">
-            <a
-              href="https://discord.gg/JJKACneFvj"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-royal-500 hover:bg-royal-400 text-obsidian-950 font-bold text-sm sm:text-base transition"
-            >
-              <span>เข้าร่วม Discord ติดต่อเรา</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-              </svg>
-            </a>
-          </div>
-          <div class="text-xs font-mono text-slate-500">https://discord.gg/JJKACneFvj</div>
-        </div>
-      </section>
-
     </main>
+
+    <!-- กล่องแจ้งเตือน (Toast) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-obsidian-800 border border-royal-400/50 px-4 py-3 text-sm text-white shadow-xl"></div>
   </div>
-
-  <!-- =====================================================================
-       MODAL: เข้าสู่ระบบผู้ดูแล
-       ===================================================================== -->
-  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-obsidian-900 border border-royal-500/40 p-6 sm:p-7 space-y-5">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display text-lg font-bold text-royal-300">เข้าสู่ระบบผู้ดูแล</h3>
-        <button type="button" onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
-      </div>
-
-      <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
-        <div>
-          <label for="admin-passcode-input" class="block text-xs font-semibold text-slate-300 mb-1.5">รหัสผ่านผู้ดูแล</label>
-          <input
-            id="admin-passcode-input"
-            type="password"
-            autocomplete="off"
-            required
-            placeholder="กรอกรหัสผ่านผู้ดูแล"
-            class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm font-mono text-white"
-          />
-        </div>
-        <div id="admin-login-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3"></div>
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-xl bg-obsidian-850 border border-obsidian-700 text-slate-300 text-sm cursor-pointer">ยกเลิก</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-royal-500 hover:bg-royal-400 text-obsidian-950 font-bold text-sm cursor-pointer">ยืนยัน</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL: เพิ่ม / แก้ไข ข้อมูลข้าราชการ (ตำแหน่ง / ยศ / ระดับ C / คะแนน / เหรียญ)
-       ===================================================================== -->
-  <div id="personnel-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-3xl rounded-2xl bg-obsidian-900 border border-royal-500/40 p-6 sm:p-7 space-y-5 my-8 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-obsidian-800 pb-4">
-        <h3 id="personnel-modal-title" class="font-display text-lg font-bold text-royal-300">เพิ่มข้อมูลข้าราชการ</h3>
-        <button type="button" onclick="closePersonnelModal()" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
-      </div>
-
-      <form id="personnel-form" onsubmit="handleSavePersonnel(event)" class="space-y-4">
-        <input type="hidden" id="pm-editing-code" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label for="pm-code" class="block text-xs font-semibold text-slate-300 mb-1">เลขประจำตัว *</label>
-            <input
-              id="pm-code"
-              type="text"
-              inputmode="numeric"
-              required
-              placeholder="เลขประจำตัว"
-              class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm font-mono text-white"
-            />
-          </div>
-          <div class="sm:col-span-2">
-            <label for="pm-fullname" class="block text-xs font-semibold text-slate-300 mb-1">ชื่อ - นามสกุล *</label>
-            <input
-              id="pm-fullname"
-              type="text"
-              required
-              placeholder="ชื่อ - นามสกุล"
-              class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label for="pm-category" class="block text-xs font-semibold text-slate-300 mb-1">ประเภทข้าราชการ *</label>
-            <select
-              id="pm-category"
-              onchange="toggleRankOrCFields()"
-              class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-            >
-              <option value="civil">เจ้าหน้าที่สำนักพระราชวัง (ระดับ C)</option>
-              <option value="military_police">ข้าราชการในพระองค์ฝ่ายทหาร-ตำรวจ (ยศ)</option>
-            </select>
-          </div>
-
-          <div id="pm-c-wrap">
-            <label for="pm-c-level" class="block text-xs font-semibold text-slate-300 mb-1">ระดับการปฏิบัติงาน (C)</label>
-            <input
-              id="pm-c-level"
-              type="text"
-              placeholder="เช่น C1 - C11"
-              class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-            />
-          </div>
-
-          <div id="pm-rank-wrap" class="hidden">
-            <label for="pm-rank" class="block text-xs font-semibold text-slate-300 mb-1">ยศทหาร / ตำรวจ</label>
-            <select
-              id="pm-rank"
-              class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-            ></select>
-          </div>
-
-          <div>
-            <label for="pm-points" class="block text-xs font-semibold text-slate-300 mb-1">คะแนนรวม *</label>
-            <input
-              id="pm-points"
-              type="number"
-              required
-              value="0"
-              class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm font-mono text-white"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label for="pm-position" class="block text-xs font-semibold text-slate-300 mb-1">ตำแหน่ง</label>
-            <input
-              id="pm-position"
-              type="text"
-              placeholder="ระบุตำแหน่ง"
-              class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-            />
-          </div>
-          <div>
-            <label for="pm-agency" class="block text-xs font-semibold text-slate-300 mb-1">หน่วยงาน *</label>
-            <input
-              id="pm-agency"
-              type="text"
-              required
-              placeholder="ระบุหน่วยงาน"
-              class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-            />
-          </div>
-          <div>
-            <label for="pm-affiliation" class="block text-xs font-semibold text-slate-300 mb-1">สังกัด *</label>
-            <input
-              id="pm-affiliation"
-              type="text"
-              required
-              placeholder="ระบุสังกัด"
-              class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-sm text-white"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="pm-decorations" class="block text-xs font-semibold text-slate-300 mb-1">
-              เครื่องราชอิสริยาภรณ์ (เลือกได้มากกว่า 1)
-            </label>
-            <select
-              id="pm-decorations"
-              multiple
-              size="5"
-              class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-xs text-white"
-            ></select>
-          </div>
-
-          <div>
-            <label for="pm-royal-medals" class="block text-xs font-semibold text-slate-300 mb-1">
-              เหรียญบำเหน็จในพระองค์พระมหากษัตริย์ (เลือกได้มากกว่า 1)
-            </label>
-            <select
-              id="pm-royal-medals"
-              multiple
-              size="5"
-              class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-xs text-white"
-            ></select>
-          </div>
-
-          <div>
-            <label for="pm-bravery-medals" class="block text-xs font-semibold text-slate-300 mb-1">
-              เหรียญบำเหน็จกล้าหาญ (เลือกได้มากกว่า 1)
-            </label>
-            <select
-              id="pm-bravery-medals"
-              multiple
-              size="5"
-              class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-xs text-white"
-            ></select>
-          </div>
-
-          <div>
-            <label for="pm-service-medals" class="block text-xs font-semibold text-slate-300 mb-1">
-              เหรียญบำเหน็จในราชการ (เลือกได้มากกว่า 1)
-            </label>
-            <select
-              id="pm-service-medals"
-              multiple
-              size="5"
-              class="w-full px-3 py-2 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-royal-400 focus:outline-none text-xs text-white"
-            ></select>
-          </div>
-        </div>
-
-        <div id="personnel-form-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3"></div>
-
-        <div class="flex justify-end gap-2 pt-2 border-t border-obsidian-800">
-          <button type="button" onclick="closePersonnelModal()" class="px-4 py-2 rounded-xl bg-obsidian-850 border border-obsidian-700 text-slate-300 text-sm cursor-pointer">ยกเลิก</button>
-          <button type="submit" class="px-6 py-2 rounded-xl bg-royal-500 hover:bg-royal-400 text-obsidian-950 font-bold text-sm cursor-pointer">บันทึกข้อมูล</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       JAVASCRIPT LOGIC
-       ===================================================================== -->
   <script>
-    const STORAGE_KEYS = {
-      PERSONNEL: 'brh801_personnel_v2',
-      REPORTS: 'brh801_reports_v2'
+    const STORAGE_KEY = 'royal_801_reports_v1';
+    const state = {
+      reports: JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [
+        {
+          id: 101,
+          title: 'รายงานความเรียบร้อยพื้นที่ปฏิบัติการจุดที่ 1',
+          detail: 'กำลังพลประจำจุดครบถ้วน เหตุการณ์ปกติ',
+          status: 'ดำเนินการแล้ว',
+          updatedAt: new Date().toISOString()
+        },
+        {
+          id: 102,
+          title: 'ตรวจสอบระบบสื่อสารและจุดคัดกรอง',
+          detail: 'อยู่ระหว่างตรวจสอบความพร้อมอุปกรณ์ชุดที่ 2',
+          status: 'รอดำเนินการ',
+          updatedAt: new Date().toISOString()
+        }
+      ]
     };
-    const ADMIN_PASSCODE = '801801';
 
-    const MILITARY_POLICE_RANKS = [
-      'พลทหาร', 'สิบตรี', 'สิบโท', 'สิบเอก', 'จ่าสิบตรี', 'จ่าสิบโท', 'จ่าสิบเอก', 'จ่าสิบเอก(พิเศษ)',
-      'ร้อยตรี', 'ร้อยโท', 'ร้อยเอก', 'พันตรี', 'พันโท', 'พันเอก', 'พันเอกพิเศษ', 'พลตรี', 'พลโท', 'พลเอก',
-      'พลทหาร', 'จ่าอากาศตรี', 'จ่าอากาศโท', 'จ่าอากาศเอก', 'พันจ่าอากาศตรี', 'พันจ่าอากาศโท', 'พันจ่าอากาศเอก',
-      'เรืออากาศตรี', 'เรืออากาศโท', 'เรืออากาศเอก', 'นาวาอากาศตรี', 'นาวาอากาศโท', 'นาวาอากาศเอก',
-      'พลอากาศตรี', 'พลอากาศโท', 'พลอากาศเอก',
-      'พลทหาร', 'จ่าตรี', 'จ่าโท', 'จ่าเอก', 'พันจ่าตรี', 'พันจ่าโท', 'พันจ่าเอก',
-      'เรือตรี', 'เรือโท', 'เรือเอก', 'นาวาตรี', 'นาวาโท', 'นาวาเอก', 'พลเรือตรี', 'พลเรือโท', 'พลเรือเอก',
-      'พลตำรวจ', 'สิบตำรวจตรี', 'สิบตำรวจโท', 'สิบตำรวจเอก', 'จ่าสิบตำรวจ',
-      'ร้อยตำรวจตรี', 'ร้อยตำรวจโท', 'ร้อยตำรวจเอก', 'พันตำรวจตรี', 'พันตำรวจโท', 'พันตำรวจเอก',
-      'พลตำรวจตรี', 'พลตำรวจโท', 'พลตำรวจเอก',
-      'พลทหารหญิง', 'สิบตรีหญิง', 'สิบโทหญิง', 'สิบเอกหญิง', 'จ่าสิบตรีหญิง', 'จ่าสิบโทหญิง', 'จ่าสิบเอกหญิง', 'จ่าสิบเอกหญิง(พิเศษ)',
-      'ร้อยตรีหญิง', 'ร้อยโทหญิง', 'ร้อยเอกหญิง', 'พันตรีหญิง', 'พันโทหญิง', 'พันเอกหญิง', 'พันเอกพิเศษหญิง',
-      'พลตรีหญิง', 'พลโทหญิง', 'พลเอกหญิง',
-      'พลทหารหญิง', 'จ่าอากาศตรีหญิง', 'จ่าอากาศโทหญิง', 'จ่าอากาศเอกหญิง', 'พันจ่าอากาศตรีหญิง', 'พันจ่าอากาศโทหญิง', 'พันจ่าอากาศเอกหญิง',
-      'เรืออากาศตรีหญิง', 'เรืออากาศโทหญิง', 'เรืออากาศเอกหญิง', 'นาวาอากาศตรีหญิง', 'นาวาอากาศโทหญิง', 'นาวาอากาศเอกหญิง',
-      'พลอากาศตรีหญิง', 'พลอากาศโทหญิง', 'พลอากาศเอกหญิง',
-      'พลทหารหญิง', 'จ่าตรีหญิง', 'จ่าโทหญิง', 'จ่าเอกหญิง', 'พันจ่าตรีหญิง', 'พันจ่าโทหญิง', 'พันจ่าเอกหญิง',
-      'เรือตรีหญิง', 'เรือโทหญิง', 'เรือเอกหญิง', 'นาวาตรีหญิง', 'นาวาโทหญิง', 'นาวาเอกหญิง',
-      'พลเรือตรีหญิง', 'พลเรือโทหญิง', 'พลเรือเอกหญิง',
-      'พลตำรวจหญิง', 'สิบตำรวจตรีหญิง', 'สิบตำรวจโทหญิง', 'สิบตำรวจเอกหญิง', 'จ่าสิบตำรวจหญิง',
-      'ร้อยตำรวจตรีหญิง', 'ร้อยตำรวจโทหญิง', 'ร้อยตำรวจเอกหญิง', 'พันตำรวจตรีหญิง', 'พันตำรวจโทหญิง', 'พันตำรวจเอกหญิง',
-      'พลตำรวจตรีหญิง', 'พลตำรวจโทหญิง', 'พลตำรวจเอกหญิง'
-    ];
-
-    const ROYAL_DECORATIONS = [
-      'ราชมิตราภรณ์ (ร.ม.ภ.)',
-      'มหาจักรีบรมราชวงศ์ (ม.จ.ก.)',
-      'นพรัตนราชวราภรณ์ (น.ร.)',
-      'ปฐมจุลจอมเกล้าวิเศษ (ป.จ.ว.)',
-      'ปฐมจุลจอมเกล้า (ป.จ.)',
-      'ทุติยจุลจอมเกล้าวิเศษ (ท.จ.ว.)',
-      'ทุติยจุลจอมเกล้า (ท.จ.)',
-      'ตติยจุลจอมเกล้าวิเศษ (ต.จ.ว.)',
-      'ตติยจุลจอมเกล้า (ต.จ.)',
-      'ตติยานุจุลจอมเกล้า (ต.อ.จ.)',
-      'จตุตถจุลจอมเกล้า (จ.จ.)',
-      'รัตนวราภรณ์ (ร.ว.)',
-      'รามาธิบดี ชั้นที่ 1 เสนาคะบดี (ส.ร.)',
-      'มหาปรมาภรณ์ช้างเผือก (ม.ป.ช.)',
-      'มหาวชิรมงกุฎ (ม.ว.ม.)',
-      'ประถมาภรณ์ช้างเผือก (ป.ช.)',
-      'ประถมาภรณ์มงกุฎไทย (ป.ม.)',
-      'ปฐมดิเรกคุณาภรณ์ (ป.ภ.)',
-      'รามาธิบดี ชั้นที่ 2 มหาโยธิน (ม.ร.)',
-      'ทวีติยาภรณ์ช้างเผือก (ท.ช.)',
-      'ทวีติยาภรณ์มงกุฎไทย (ท.ม.)',
-      'ทุติยดิเรกคุณาภรณ์ (ท.ภ.)',
-      'รามาธิบดี ชั้นที่ 3 โยธิน (ย.ร.)',
-      'วัลลภาภรณ์ (ว.ภ.)',
-      'รามาธิบดี ชั้นที่ 4 อัศวิน (อ.ร.)',
-      'ตริตาภรณ์ช้างเผือก (ต.ช.)',
-      'ตริตาภรณ์มงกุฎไทย (ต.ม.)',
-      'ตติยดิเรกคุณาภรณ์ (ต.ภ.)',
-      'รามกีรติ ลูกเสือสดุดีชั้นพิเศษ',
-      'จัตุรถาภรณ์ช้างเผือก (จ.ช.)',
-      'จัตุรถาภรณ์มงกุฎไทย (จ.ม.)',
-      'จตุตถดิเรกคุณาภรณ์ (จ.ภ.)',
-      'เบญจมาภรณ์ช้างเผือก (บ.ช.)',
-      'เบญจมาภรณ์มงกุฎไทย (บ.ม.)',
-      'เบญจมดิเรกคุณาภรณ์ (บ.ภ.)',
-      'วชิรมาลา (ว.ม.ล.)'
-    ];
-
-    const ROYAL_HOUSEHOLD_MEDALS = [
-      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 1 (นปร.1)',
-      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 2 (นปร.2)',
-      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 3 (นปร.3)',
-      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 4 (นปร.4)',
-      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 5 (นปร.5)',
-      'เหรียญราชรุจิทอง รัชกาลที่ 1 (ร.จ.ท. 1)',
-      'เหรียญราชรุจิเงิน รัชกาลที่ 1 (ร.จ.ง. 1)'
-    ];
-
-    const BRAVERY_MEDALS = [
-      'เหรียญรามมาลาเข็มกล้ากลางสมร (ร.ม.ก.)',
-      'เหรียญรามมาลา (ร.ม.)',
-      'เหรียญกล้าหาญ (ร.ก.)',
-      'เหรียญดุษฎีมาลา เข็มกล้าหาญ (ร.ด.ม.(ก))',
-      'เหรียญชัยสมรภูมิ สงครามอินโดจีน (ช.ส.)',
-      'เหรียญชัยสมรภูมิ สงครามมหาเอเชียบูรพา (ช.ส.)',
-      'เหรียญชัยสมรภูมิ การร่วมรบกับสหประชาชาติ ณ ประเทศเกาหลี (ช.ส.)',
-      'เหรียญชัยสมรภูมิ การรบ ณ สาธารณรัฐเวียดนาม (ช.ส.)',
-      'เหรียญพิทักษ์เสรีชน ชั้นที่ 1 (ส.ช.1)',
-      'เหรียญพิทักษ์เสรีชน ชั้นที่ 2 ประเภทที่ 1 (ส.ช.2/1)',
-      'เหรียญราชนิยม (ร.น.)',
-      'เหรียญปราบฮ่อ (ร.ป.ฮ.)',
-      'เหรียญงานพระราชสงครามทวีปยุโรป',
-      'เหรียญพิทักษ์รัฐธรรมนูญ (พ.ร.ธ.)',
-      'เหรียญพิทักษ์เสรีชน ชั้นที่ 2 ประเภทที่ 2 (ส.ช.2/2)',
-      'เหรียญศานติมาลา (ศ.ม.)'
-    ];
-
-    const SERVICE_MEDALS = [
-      'เหรียญดุษฎีมาลา เข็มราชการแผ่นดิน (ร.ด.ม.(ผ))',
-      'เหรียญดุษฎีมาลา เข็มศิลปวิทยา (ร.ด.ม.(ศ))',
-      'เหรียญช่วยราชการเขตภายใน สงครามอินโดจีน (ช.ร.)',
-      'เหรียญช่วยราชการเขตภายใน สงครามมหาเอเชียบูรพา (ช.ร.)',
-      'เหรียญราชการชายแดน (ช.ด.)',
-      'เหรียญทองช้างเผือก (ร.ท.ช.)',
-      'เหรียญทองมงกุฎไทย (ร.ท.ม.)',
-      'เหรียญทองดิเรกคุณาภรณ์ (ร.ท.ภ.)',
-      'เหรียญเงินช้างเผือก (ร.ง.ช.)',
-      'เหรียญเงินมงกุฎไทย (ร.ง.ม.)',
-      'เหรียญเงินดิเรกคุณาภรณ์ (ร.ง.ภ.)',
-      'เหรียญจักรมาลา (ร.จ.ม.)',
-      'เหรียญจักรพรรดิมาลา (ร.จ.พ.)',
-      'เหรียญศารทูลมาลา (ร.ศ.ท.)',
-      'เหรียญบุษปมาลา (ร.บ.ม.)',
-      'เหรียญลูกเสือสรรเสริญ ชั้นที่ 1',
-      'เหรียญลูกเสือสรรเสริญ ชั้นที่ 2',
-      'เหรียญลูกเสือสรรเสริญ ชั้นที่ 3',
-      'เหรียญลูกเสือสดุดี ชั้นที่ 1',
-      'เหรียญลูกเสือสดุดี ชั้นที่ 2',
-      'เหรียญลูกเสือสดุดี ชั้นที่ 3',
-      'เหรียญลูกเสือยั่งยืน'
-    ];
-
-    let isAdminLoggedIn = false;
-    let currentEvidenceDataUrl = '';
-
-    function loadPersonnel() {
-      const raw = localStorage.getItem(STORAGE_KEYS.PERSONNEL);
-      if (!raw) {
-        localStorage.setItem(STORAGE_KEYS.PERSONNEL, JSON.stringify([]));
-        return [];
-      }
-      try {
-        return JSON.parse(raw);
-      } catch {
-        return [];
-      }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reports));
     }
 
-    function savePersonnel(list) {
-      localStorage.setItem(STORAGE_KEYS.PERSONNEL, JSON.stringify(list));
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
     }
 
-    function loadReports() {
-      const raw = localStorage.getItem(STORAGE_KEYS.REPORTS);
-      if (!raw) {
-        localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify([]));
-        return [];
-      }
-      try {
-        return JSON.parse(raw);
-      } catch {
-        return [];
-      }
+    function updateReportStatus(reportId, newStatus) {
+      const report = state.reports.find((item) => String(item.id) === String(reportId));
+      if (!report) return;
+      report.status = newStatus;
+      report.updatedAt = new Date().toISOString();
+      saveState();
+      showToast(`อัปเดตสถานะรายงานเป็น "${newStatus}" แล้ว`);
+      renderAdminReports();
     }
+    function renderAdminReports() {
+      const list = document.getElementById('reports-list');
+      const statEl = document.getElementById('stat-total-reports');
+      if (statEl) statEl.textContent = `${state.reports.length} รายการ`;
+      if (!list) return;
 
-    function saveReports(list) {
-      localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(list));
-      updatePendingBadge();
-    }
-
-    function populateSelectOptions() {
-      const rankSelect = document.getElementById('pm-rank');
-      const uniqueRanks = [...new Set(MILITARY_POLICE_RANKS)];
-      rankSelect.innerHTML = uniqueRanks.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
-
-      fillMultiSelect('pm-decorations', ROYAL_DECORATIONS);
-      fillMultiSelect('pm-royal-medals', ROYAL_HOUSEHOLD_MEDALS);
-      fillMultiSelect('pm-bravery-medals', BRAVERY_MEDALS);
-      fillMultiSelect('pm-service-medals', SERVICE_MEDALS);
-    }
-
-    function fillMultiSelect(id, items) {
-      const el = document.getElementById(id);
-      el.innerHTML = items.map(item => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join('');
-    }
-
-    function getSelectedValues(id) {
-      const el = document.getElementById(id);
-      return Array.from(el.selectedOptions).map(opt => opt.value);
-    }
-
-    function setSelectedValues(id, values = []) {
-      const el = document.getElementById(id);
-      const set = new Set(values);
-      Array.from(el.options).forEach(opt => {
-        opt.selected = set.has(opt.value);
-      });
-    }
-
-    function enterWebsite() {
-      document.getElementById('landing-gate').classList.add('hidden');
-      document.getElementById('main-portal').classList.remove('hidden');
-      switchTab('lookup');
-      updatePendingBadge();
-    }
-
-    function returnToLanding() {
-      document.getElementById('main-portal').classList.add('hidden');
-      document.getElementById('landing-gate').classList.remove('hidden');
+      list.innerHTML = state.reports.map((item) => `
+        <div class="rounded-xl bg-obsidian-900 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-royal-400/15 text-royal-300 border border-royal-400/30">${item.status}</span>
+              <span class="text-xs text-slate-500">#${item.id}</span>
+            </div>
+            <h4 class="font-bold text-white mt-1.5">${item.title}</h4>
+            <p class="text-xs text-slate-400 mt-1">${item.detail}</p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" onclick="updateReportStatus(${item.id}, 'รอดำเนินการ')" class="text-xs px-3 py-1.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-slate-300 border border-white/10">รอดำเนินการ</button>
+            <button type="button" onclick="updateReportStatus(${item.id}, 'ดำเนินการแล้ว')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30">เสร็จสิ้น</button>
+          </div>
+        </div>
+      `).join('');
     }
 
     function switchTab(tabName) {
-      const sections = ['lookup', 'report', 'admin', 'contact'];
-      sections.forEach(name => {
-        document.getElementById(`section-${name}`).classList.toggle('hidden', name !== tabName);
-        const navBtn = document.getElementById(`nav-${name}`);
-        if (name === tabName) {
-          navBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-royal-500 text-obsidian-950 inline-flex items-center gap-1.5';
-        } else {
-          navBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-obsidian-850 text-slate-200 border border-obsidian-700 hover:border-royal-500/50 inline-flex items-center gap-1.5';
-        }
+      document.querySelectorAll('[data-tab-panel]').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.getAttribute('data-tab-panel') !== tabName);
       });
-
-      if (tabName === 'admin' && isAdminLoggedIn) {
-        renderAdminWorkspace();
-      }
-    }
-
-    function updatePendingBadge() {
-      const reports = loadReports();
-      const pendingCount = reports.filter(r => r.status === 'pending').length;
-      const badge = document.getElementById('pending-badge');
-      if (pendingCount > 0) {
-        badge.textContent = pendingCount;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    function showFeedback(elId, message, type = 'info') {
-      const el = document.getElementById(elId);
-      el.classList.remove('hidden', 'bg-rose-500/10', 'border-rose-500/30', 'text-rose-300', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300', 'bg-amber-500/10', 'border-amber-500/30', 'text-amber-300');
-      if (type === 'error') {
-        el.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-300');
-      } else if (type === 'success') {
-        el.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
-      } else {
-        el.classList.add('bg-amber-500/10', 'border-amber-500/30', 'text-amber-300');
-      }
-      el.textContent = message;
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    function handleLookupSubmit(event) {
-      event.preventDefault();
-      const code = document.getElementById('lookup-id-input').value.trim();
-      const personnelList = loadPersonnel();
-      const person = personnelList.find(p => String(p.code).trim() === code);
-
-      const resultCard = document.getElementById('lookup-result');
-      if (!person) {
-        resultCard.classList.add('hidden');
-        showFeedback('lookup-feedback', 'ไม่พบข้อมูลเลขประจำตัวนี้ในระบบ', 'error');
-        return;
-      }
-
-      document.getElementById('lookup-feedback').classList.add('hidden');
-      resultCard.classList.remove('hidden');
-
-      document.getElementById('res-code').textContent = person.code;
-      document.getElementById('res-fullname').textContent = person.fullname;
-      document.getElementById('res-rank-or-c').textContent = person.category === 'military_police'
-        ? `ยศ: ${person.rank || '-'}`
-        : `ระดับการปฏิบัติงาน (C): ${person.cLevel || '-'}`;
-      document.getElementById('res-position-title').textContent = person.position ? `ตำแหน่ง: ${person.position}` : '';
-      document.getElementById('res-agency').textContent = person.agency || '-';
-      document.getElementById('res-affiliation').textContent = person.affiliation || '-';
-      document.getElementById('res-points').textContent = Number(person.points || 0).toLocaleString('th-TH');
-
-      const historyList = Array.isArray(person.history) ? person.history : [];
-      document.getElementById('res-history-summary').textContent = `ประวัติที่บันทึก ${historyList.length} รายการ`;
-
-      document.getElementById('res-decorations').textContent = (person.decorations && person.decorations.length) ? person.decorations.join(', ') : '-';
-      document.getElementById('res-royal-medals').textContent = (person.royalMedals && person.royalMedals.length) ? person.royalMedals.join(', ') : '-';
-      document.getElementById('res-bravery-medals').textContent = (person.braveryMedals && person.braveryMedals.length) ? person.braveryMedals.join(', ') : '-';
-      document.getElementById('res-service-medals').textContent = (person.serviceMedals && person.serviceMedals.length) ? person.serviceMedals.join(', ') : '-';
-
-      const historyContainer = document.getElementById('res-history');
-      if (!historyList.length) {
-        historyContainer.innerHTML = '<div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4 text-xs text-slate-400">ยังไม่มีประวัติการปฏิบัติหน้าที่</div>';
-      } else {
-        historyContainer.innerHTML = historyList.map(item => `
-          <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
-            <div>
-              <div class="font-semibold text-white">${escapeHtml(item.description || 'การปฏิบัติหน้าที่')}</div>
-              <div class="text-xs text-slate-400 mt-0.5">วันที่ ${escapeHtml(item.date || '-')} | เวลา ${escapeHtml(item.startTime || '-')} - ${escapeHtml(item.endTime || '-')}</div>
-            </div>
-            <div class="font-mono font-bold text-royal-400 shrink-0">
-              ${Number(item.awardedPoints || 0) >= 0 ? '+' : ''}${Number(item.awardedPoints || 0)} คะแนน
-            </div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function handleEvidenceFileChange(event) {
-      const file = event.target.files && event.target.files[0];
-      const wrap = document.getElementById('rep-evidence-preview-wrap');
-      const img = document.getElementById('rep-evidence-preview');
-
-      if (!file) {
-        currentEvidenceDataUrl = '';
-        wrap.classList.add('hidden');
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        currentEvidenceDataUrl = reader.result;
-        img.src = currentEvidenceDataUrl;
-        wrap.classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleDutyReportSubmit(event) {
-      event.preventDefault();
-
-      const code = document.getElementById('rep-code').value.trim();
-      const fullname = document.getElementById('rep-fullname').value.trim();
-      const description = document.getElementById('rep-description').value.trim();
-      const date = document.getElementById('rep-date').value;
-      const startTime = document.getElementById('rep-start').value;
-      const endTime = document.getElementById('rep-end').value;
-
-      const personnelList = loadPersonnel();
-      const matchedPerson = personnelList.find(p => String(p.code).trim() === code);
-
-      if (!matchedPerson) {
-        showFeedback('report-feedback', 'ไม่พบเลขประจำตัวนี้ในระบบ ไม่สามารถส่งรายงานการปฏิบัติหน้าที่ได้', 'error');
-        return;
-      }
-
-      if (String(matchedPerson.fullname).trim() !== fullname) {
-        showFeedback('report-feedback', 'ชื่อ - นามสกุล ไม่ตรงกับข้อมูลของเลขประจำตัวนี้ในระบบ', 'error');
-        return;
-      }
-
-      if (!currentEvidenceDataUrl) {
-        showFeedback('report-feedback', 'กรุณาแนบภาพหลักฐานก่อนยืนยันการส่งรายงาน', 'error');
-        return;
-      }
-
-      const reports = loadReports();
-      reports.unshift({
-        id: `REP-${Date.now()}`,
-        code: matchedPerson.code,
-        fullname: matchedPerson.fullname,
-        description,
-        date,
-        startTime,
-        endTime,
-        evidence: currentEvidenceDataUrl,
-        status: 'pending',
-        createdAt: new Date().toISOString()
+      document.querySelectorAll('[data-tab-trigger]').forEach((btn) => {
+        const active = btn.getAttribute('data-tab-trigger') === tabName;
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('bg-royal-400', active);
+        btn.classList.toggle('text-obsidian-950', active);
+        btn.classList.toggle('bg-obsidian-800', !active);
+        btn.classList.toggle('text-slate-300', !active);
       });
-      saveReports(reports);
-
-      document.getElementById('duty-report-form').reset();
-      currentEvidenceDataUrl = '';
-      document.getElementById('rep-evidence-preview-wrap').classList.add('hidden');
-
-      showFeedback('report-feedback', 'ตรวจสอบข้อมูลเรียบร้อยแล้ว ส่งรายงานเข้าสู่ระบบผู้ดูแลเพื่อรอพิจารณาอนุมัติแล้ว', 'success');
-
-      if (isAdminLoggedIn) {
-        renderAdminReports();
-      }
-    }
-
-    function openAdminTabOrModal() {
-      switchTab('admin');
-      if (!isAdminLoggedIn) {
-        openAdminLoginModal();
-      }
-    }
-
-    function openAdminLoginModal() {
-      document.getElementById('admin-passcode-input').value = '';
-      document.getElementById('admin-login-error').classList.add('hidden');
-      document.getElementById('admin-login-modal').classList.remove('hidden');
-      document.getElementById('admin-passcode-input').focus();
-    }
-
-    function closeAdminLoginModal() {
-      document.getElementById('admin-login-modal').classList.add('hidden');
-    }
-
-    function handleAdminLogin(event) {
-      event.preventDefault();
-      const passcodeInput = document.getElementById('admin-passcode-input');
-      const errorEl = document.getElementById('admin-login-error');
-      const enteredPasscode = passcodeInput.value.trim();
-
-      const validPasscodes = ['ADMIN2026', '123456'];
-
-      if (validPasscodes.includes(enteredPasscode)) {
-        isAdminLoggedIn = true;
-        errorEl.classList.add('hidden');
-        closeAdminLoginModal();
-        showToast('เข้าสู่ระบบผู้ดูแลสำเร็จ', 'success');
-        renderAdminReports();
-      } else {
-        errorEl.textContent = 'รหัสผ่านผู้ดูแลไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
-        errorEl.classList.remove('hidden');
-        passcodeInput.focus();
-      }
-    }
-
-    function logoutAdmin() {
-      isAdminLoggedIn = false;
-      showToast('ออกจากระบบผู้ดูแลเรียบร้อยแล้ว', 'info');
       renderAdminReports();
     }
 
-    function renderAdminReports() {
-      const container = document.getElementById('admin-reports-container');
-      if (!container) return;
-
-      if (!isAdminLoggedIn) {
-        container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
-            <p class="text-slate-700 font-medium mb-4">กรุณาเข้าสู่ระบบผู้ดูแลเพื่อตรวจสอบและอนุมัติรายงาน</p>
-            <button type="button" onclick="openAdminLoginModal()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 transition">
-              เข้าสู่ระบบผู้ดูแล
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      const reports = typeof window.submittedReports !== 'undefined' ? window.submittedReports : [];
-
-      if (reports.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500 shadow-sm">
-            ยังไม่มีรายงานที่ส่งเข้ามาในระบบขณะนี้
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = reports.map((report, index) => {
-        const status = report.status || 'รอพิจารณาอนุมัติ';
-        const badgeColor =
-          status === 'อนุมัติแล้ว'
-            ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-            : status === 'ไม่อนุมัติ'
-            ? 'bg-rose-100 text-rose-800 border-rose-200'
-            : 'bg-amber-100 text-amber-800 border-amber-200';
-
-        return `
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-semibold text-slate-900">
-                ${report.title || `รายงานที่ #${index + 1}`}
-              </div>
-              <span class="px-3 py-1 text-xs font-medium rounded-full border ${badgeColor}">
-                ${status}
-              </span>
-            </div>
-            <p class="text-sm text-slate-600 whitespace-pre-line">
-              ${report.detail || report.description || 'ไม่มีรายละเอียดเพิ่มเติม'}
-            </p>
-            <div class="pt-2 flex flex-wrap gap-2">
-              <button type="button" onclick="updateReportStatus(${index}, 'อนุมัติแล้ว')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 transition">
-                อนุมัติรายงาน
-              </button>
-              <button type="button" onclick="updateReportStatus(${index}, 'ไม่อนุมัติ')" class="px-3.5 py-1.5 rounded-lg bg-rose-600 text-white text-sm font-medium hover:bg-rose-700 transition">
-                ไม่อนุมัติ
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function updateReportStatus(index, newStatus) {
-      if (!Array.isArray(window.submittedReports) || !window.submittedReports[index]) return;
-      window.submittedReports[index].status = newStatus;
-      showToast(`อัปเดตสถานะรายงานเป็น "${newStatus}" แล้ว`, 'success');
-      }
-
-      if (typeof renderAdminReports === 'function') {
-        renderAdminReports();
-      }
-    }
-
-    function switchTab(tabName) {
-      const tabs = document.querySelectorAll('[data-tab-panel]');
-      tabs.forEach((panel) => {
-        if (panel.getAttribute('data-tab-panel') === tabName) {
-          panel.classList.remove('hidden');
-        } else {
-          panel.classList.add('hidden');
-        }
-      });
-
-      const tabButtons = document.querySelectorAll('[data-tab-trigger]');
-      tabButtons.forEach((btn) => {
-        const isActive = btn.getAttribute('data-tab-trigger') === tabName;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-selected', String(isActive));
-      });
-
-      if (tabName === 'reports' && typeof renderAdminReports === 'function') {
-        renderAdminReports();
-      }
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
-      const defaultTab = document.querySelector('[data-tab-trigger].active')?.getAttribute('data-tab-trigger') || 'reports';
-      switchTab(defaultTab);
+      const welcomeScreen = document.getElementById('welcome-screen');
+      const mainApp = document.getElementById('main-app');
+      const enterBtn = document.getElementById('enter-site-btn');
+      const backBtn = document.getElementById('back-welcome-btn');
+
+      enterBtn?.addEventListener('click', () => {
+        welcomeScreen.classList.add('hidden');
+        mainApp.classList.remove('hidden');
+        switchTab('overview');
+      });
+
+      backBtn?.addEventListener('click', () => {
+        mainApp.classList.add('hidden');
+        welcomeScreen.classList.remove('hidden');
+      });
+
+      document.querySelectorAll('[data-tab-trigger]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab-trigger')));
+      });
+
+      document.getElementById('new-report-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const titleInput = document.getElementById('report-title');
+        const detailInput = document.getElementById('report-detail');
+        state.reports.unshift({
+          id: Date.now().toString().slice(-4),
+          title: titleInput.value.trim(),
+          detail: detailInput.value.trim(),
+          status: 'รอดำเนินการ',
+          updatedAt: new Date().toISOString()
+        });
+        saveState();
+        titleInput.value = '';
+        detailInput.value = '';
+        showToast('บันทึกรายงานใหม่เรียบร้อยแล้ว');
+        switchTab('reports');
+      });
+
+      renderAdminReports();
     });
   </script>
- </body>
+</body>
 </html>
