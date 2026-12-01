@@ -1070,176 +1070,85 @@
       document.getElementById('admin-login-modal').classList.add('hidden');
     }
 
-    function handleAdminLogin(event) {
-      event.preventDefault();
-      const passcodeInput = document.getElementById('admin-passcode-input');
-      const errorEl = document.getElementById('admin-login-error');
-      const enteredPasscode = passcodeInput ? passcodeInput.value.trim() : '';
+  function handleAdminLogin(event) {
+    event.preventDefault();
+    const passcodeInput = document.getElementById('admin-passcode-input');
+    const errorEl = document.getElementById('admin-login-error');
+    const enteredPasscode = passcodeInput.value.trim();
 
-      const validCodes = typeof VALID_ADMIN_PASSCODES !== 'undefined'
-        ? VALID_ADMIN_PASSCODES
-        : ['801801', 'ADMIN2026', '123456'];
+    if (enteredPasscode === ADMIN_PASSCODE) {
+      isAdminLoggedIn = true;
+      errorEl.classList.add('hidden');
+      closeAdminLoginModal();
+      showToast('เข้าสู่ระบบผู้ดูแลสำเร็จ', 'success');
+      renderAdminWorkspace();
+    } else {
+      errorEl.textContent = 'รหัสผ่านผู้ดูแลไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
+      errorEl.classList.remove('hidden');
+      passcodeInput.focus();
+    }
+  }
 
-      if (validCodes.includes(enteredPasscode)) {
-        isAdminLoggedIn = true;
-        if (errorEl) errorEl.classList.add('hidden');
+  function logoutAdmin() {
+    isAdminLoggedIn = false;
+    showToast('ออกจากระบบผู้ดูแลเรียบร้อยแล้ว', 'info');
+    renderAdminWorkspace();
+  }
 
-        const modal = document.getElementById('admin-login-modal');
-        if (modal) modal.classList.add('hidden');
+  function renderAdminWorkspace() {
+    const lockedCard = document.getElementById('admin-locked-card');
+    const workspace = document.getElementById('admin-workspace');
 
-        ['lookup', 'report', 'admin', 'contact'].forEach((name) => {
-          const sec = document.getElementById(`section-${name}`);
-          if (sec) sec.classList.toggle('hidden', name !== 'admin');
-        });
-
-        const lockedCard = document.getElementById('admin-locked-card');
-        const workspace = document.getElementById('admin-workspace');
-        if (lockedCard) lockedCard.classList.add('hidden');
-        if (workspace) workspace.classList.remove('hidden');
-
-        if (typeof renderAdminWorkspace === 'function') {
-          renderAdminWorkspace();
-        } else {
-          if (typeof renderAdminReports === 'function') renderAdminReports();
-          if (typeof renderAdminPersonnelTable === 'function') renderAdminPersonnelTable();
-        }
-
-        if (typeof showToast === 'function') {
-          showToast('เข้าสู่ระบบผู้ดูแลสำเร็จ', 'success');
-        }
-      } else if (errorEl) {
-        errorEl.textContent = 'รหัสผ่านผู้ดูแลไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
-        errorEl.classList.remove('hidden');
-        if (passcodeInput) passcodeInput.focus();
-      }
+    if (!isAdminLoggedIn) {
+      lockedCard.classList.remove('hidden');
+      workspace.classList.add('hidden');
+      return;
     }
 
-    function logoutAdmin() {
-      isAdminLoggedIn = false;
-      showToast('ออกจากระบบผู้ดูแลเรียบร้อยแล้ว', 'info');
-      renderAdminReports();
+    lockedCard.classList.add('hidden');
+    workspace.classList.remove('hidden');
+    renderAdminReports();
+    renderAdminPersonnelTable();
+  }
+
+  function renderAdminReports() {
+    const container = document.getElementById('admin-reports-list');
+    const countBadge = document.getElementById('admin-pending-count');
+    if (!container) return;
+
+    const reports = loadReports();
+    const pendingCount = reports.filter(r => r.status === 'pending').length;
+    if (countBadge) {
+      countBadge.textContent = `${pendingCount} รายการรออนุมัติ`;
     }
 
-    function renderAdminReports() {
-      const container = document.getElementById('admin-reports-container');
-      if (!container) return;
+    if (reports.length === 0) {
+      container.innerHTML = '<div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-6 text-center text-sm text-slate-400">ยังไม่มีรายงานที่ส่งเข้ามาในระบบขณะนี้</div>';
+      return;
+    }
 
-      if (!isAdminLoggedIn) {
-        container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
-            <p class="text-slate-700 font-medium mb-4">กรุณาเข้าสู่ระบบผู้ดูแลเพื่อตรวจสอบและอนุมัติรายงาน</p>
-            <button type="button" onclick="openAdminLoginModal()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 transition">
-              เข้าสู่ระบบผู้ดูแล
-            </button>
-          </div>
-        `;
-        return;
-      }
+    container.innerHTML = reports.map(report => {
+      const status = report.status || 'pending';
+      const badgeText = status === 'approved' ? 'อนุมัติแล้ว' : status === 'rejected' ? 'ไม่อนุมัติ' : 'รออนุมัติ';
+      const badgeStyle = status === 'approved'
+        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+        : status === 'rejected'
+        ? 'bg-rose-500/15 text-rose-300 border-rose-500/40'
+        : 'bg-amber-500/15 text-amber-300 border-amber-500/40';
 
-      const reports = typeof window.submittedReports !== 'undefined' ? window.submittedReports : [];
-
-      if (reports.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500 shadow-sm">
-            ยังไม่มีรายงานที่ส่งเข้ามาในระบบขณะนี้
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = reports.map((report, index) => {
-        const status = report.status || 'รอพิจารณาอนุมัติ';
-        const badgeColor =
-          status === 'อนุมัติแล้ว'
-            ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-            : status === 'ไม่อนุมัติ'
-            ? 'bg-rose-100 text-rose-800 border-rose-200'
-            : 'bg-amber-100 text-amber-800 border-amber-200';
-
-        return `
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-semibold text-slate-900">
-                ${report.title || `รายงานที่ #${index + 1}`}
-              </div>
-              <span class="px-3 py-1 text-xs font-medium rounded-full border ${badgeColor}">
-                ${status}
-              </span>
+      return `
+        <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono text-royal-400">${escapeHtml(report.code)}</span>
+              <span class="mx-1.5 text-slate-600">•</span>
+              <span class="font-bold text-white">${escapeHtml(report.fullname)}</span>
             </div>
-            <p class="text-sm text-slate-600 whitespace-pre-line">
-              ${report.detail || report.description || 'ไม่มีรายละเอียดเพิ่มเติม'}
-            </p>
-            <div class="pt-2 flex flex-wrap gap-2">
-              <button type="button" onclick="updateReportStatus(${index}, 'อนุมัติแล้ว')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 transition">
-                อนุมัติรายงาน
-              </button>
-              <button type="button" onclick="updateReportStatus(${index}, 'ไม่อนุมัติ')" class="px-3.5 py-1.5 rounded-lg bg-rose-600 text-white text-sm font-medium hover:bg-rose-700 transition">
-                ไม่อนุมัติ
-              </button>
-            </div>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full border ${badgeStyle}">${badgeText}</span>
           </div>
-        `;
-      }).join('');
-    }
 
-    function updateReportStatus(index, newStatus) {
-      if (!Array.isArray(window.submittedReports) || !window.submittedReports[index]) return;
-      window.submittedReports[index].status = newStatus;
-      showToast(`อัปเดตสถานะรายงานเป็น "${newStatus}" แล้ว`, 'success');
-      if (typeof renderAdminReports === 'function') {
-        renderAdminReports();
-      }
-    }
-
-    function renderAdminWorkspace() {
-      const lockedCard = document.getElementById('admin-locked-card');
-      const workspace = document.getElementById('admin-workspace');
-      if (!isAdminLoggedIn) {
-        lockedCard.classList.remove('hidden');
-        workspace.classList.add('hidden');
-        return;
-      }
-      lockedCard.classList.add('hidden');
-      workspace.classList.remove('hidden');
-      renderAdminReports();
-      renderAdminPersonnelTable();
-    }
-
-    function renderAdminReports() {
-      const container = document.getElementById('admin-reports-list');
-      const pendingCountEl = document.getElementById('admin-pending-count');
-      if (!container) return;
-
-      const reports = loadReports();
-      const pendingCount = reports.filter(r => r.status === 'pending').length;
-      if (pendingCountEl) {
-        pendingCountEl.textContent = `${pendingCount} รายการรออนุมัติ`;
-      }
-
-      if (!reports.length) {
-        container.innerHTML = '<div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-6 text-center text-sm text-slate-400">ยังไม่มีรายงานที่ส่งเข้ามาในระบบขณะนี้</div>';
-        return;
-      }
-
-      container.innerHTML = reports.map(rep => {
-        const statusLabel = rep.status === 'approved' ? 'อนุมัติแล้ว' : rep.status === 'rejected' ? 'ไม่อนุมัติ' : 'รออนุมัติ';
-        const badgeStyle = rep.status === 'approved'
-          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-          : rep.status === 'rejected'
-          ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
-          : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
-
-        return `
-          <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="font-mono text-xs text-royal-400">${escapeHtml(rep.code)}</span>
-                <span class="font-bold text-white ml-2">${escapeHtml(rep.fullname)}</span>
-              </div>
-              <span class="px-3 py-1 text-xs rounded-full border ${badgeStyle}">${statusLabel}</span>
-            </div>
-            <p class="text-sm text-slate-300">${escapeHtml(rep.description)}</p>
-            <div class="text-xs text-slate-400">วันที่ ${escapeHtml(rep.date)} | เวลา ${escapeHtml(rep.startTime)} - ${escapeHtml(rep.endTime)}</div>
+          <p class="text-sm text-slate-300 whitespace-pre-line">${escapeHtml(report.description)}</p>
+          <div class="text-xs text-slate-400">วันที่ ${escapeHtml(rep.date)} | เวลา ${escapeHtml(rep.startTime)} - ${escapeHtml(rep.endTime)}</div>
             ${rep.evidence ? `<img src="${rep.evidence}" alt="หลักฐาน" class="max-h-44 rounded-lg border border-obsidian-700 object-contain" />` : ''}
             ${rep.status === 'pending' ? `
               <div class="flex flex-wrap items-center gap-2 pt-2">
