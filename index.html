@@ -379,7 +379,7 @@
                 onclick="openPersonnelModal(null)"
                 class="px-4 py-2.5 rounded-xl bg-royal-500 hover:bg-royal-400 text-obsidian-950 font-bold text-sm transition cursor-pointer"
               >
-                + เพิ่มข้าราชการ
++ เพิ่มข้าราชการ
               </button>
               <button
                 type="button"
@@ -498,7 +498,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL: เพิ่ม / แก้ไข ข้อมูลข้าราชการ (ตำแหน่ง / ยศ / ระดับ C / คะแนน / เหรียญ)
+       MODAL: เพิ่ม / แก้ไข ข้อมูลข้าราชการ
        ===================================================================== -->
   <div id="personnel-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-3xl rounded-2xl bg-obsidian-900 border border-royal-500/40 p-6 sm:p-7 space-y-5 my-8 max-h-[90vh] overflow-y-auto">
@@ -672,12 +672,9 @@
   <!-- Toast แจ้งเตือน -->
   <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border shadow-xl"></div>
 
-  <!-- =====================================================================
-       JAVASCRIPT LOGIC (SUPABASE)
-       ===================================================================== -->
   <script>
     const SUPABASE_URL = 'https://cgaimkprlhgeejxwltln.supabase.co';
-    const SUPABASE_KEY = 'ใส่_PUBLISHABLE_KEY_ตรงนี้';
+    const SUPABASE_KEY = 'sb_publishable_UiUWuEgXs5mMxf7mv-rmbA_WttX2yOD';
     const ADMIN_PASSCODE = '801801';
 
     const MILITARY_POLICE_RANKS = [
@@ -706,96 +703,47 @@
     ];
 
     const ROYAL_DECORATIONS = [
-      'ราชมิตราภรณ์ (ร.ม.ภ.)',
-      'มหาจักรีบรมราชวงศ์ (ม.จ.ก.)',
-      'นพรัตนราชวราภรณ์ (น.ร.)',
-      'ปฐมจุลจอมเกล้าวิเศษ (ป.จ.ว.)',
-      'ปฐมจุลจอมเกล้า (ป.จ.)',
-      'ทุติยจุลจอมเกล้าวิเศษ (ท.จ.ว.)',
-      'ทุติยจุลจอมเกล้า (ท.จ.)',
-      'ตติยจุลจอมเกล้าวิเศษ (ต.จ.ว.)',
-      'ตติยจุลจอมเกล้า (ต.จ.)',
-      'ตติยานุจุลจอมเกล้า (ต.อ.จ.)',
-      'จตุตถจุลจอมเกล้า (จ.จ.)',
-      'รัตนวราภรณ์ (ร.ว.)',
-      'รามาธิบดี ชั้นที่ 1 เสนาคะบดี (ส.ร.)',
-      'มหาปรมาภรณ์ช้างเผือก (ม.ป.ช.)',
-      'มหาวชิรมงกุฎ (ม.ว.ม.)',
-      'ประถมาภรณ์ช้างเผือก (ป.ช.)',
-      'ประถมาภรณ์มงกุฎไทย (ป.ม.)',
-      'ปฐมดิเรกคุณาภรณ์ (ป.ภ.)',
-      'รามาธิบดี ชั้นที่ 2 มหาโยธิน (ม.ร.)',
-      'ทวีติยาภรณ์ช้างเผือก (ท.ช.)',
-      'ทวีติยาภรณ์มงกุฎไทย (ท.ม.)',
-      'ทุติยดิเรกคุณาภรณ์ (ท.ภ.)',
-      'รามาธิบดี ชั้นที่ 3 โยธิน (ย.ร.)',
-      'วัลลภาภรณ์ (ว.ภ.)',
-      'รามาธิบดี ชั้นที่ 4 อัศวิน (อ.ร.)',
-      'ตริตาภรณ์ช้างเผือก (ต.ช.)',
-      'ตริตาภรณ์มงกุฎไทย (ต.ม.)',
-      'ตติยดิเรกคุณาภรณ์ (ต.ภ.)',
-      'รามกีรติ ลูกเสือสดุดีชั้นพิเศษ',
-      'จัตุรถาภรณ์ช้างเผือก (จ.ช.)',
-      'จัตุรถาภรณ์มงกุฎไทย (จ.ม.)',
-      'จตุตถดิเรกคุณาภรณ์ (จ.ภ.)',
-      'เบญจมาภรณ์ช้างเผือก (บ.ช.)',
-      'เบญจมาภรณ์มงกุฎไทย (บ.ม.)',
-      'เบญจมดิเรกคุณาภรณ์ (บ.ภ.)',
-      'วชิรมาลา (ว.ม.ล.)'
+      'ราชมิตราภรณ์ (ร.ม.ภ.)', 'มหาจักรีบรมราชวงศ์ (ม.จ.ก.)', 'นพรัตนราชวราภรณ์ (น.ร.)',
+      'ปฐมจุลจอมเกล้าวิเศษ (ป.จ.ว.)', 'ปฐมจุลจอมเกล้า (ป.จ.)', 'ทุติยจุลจอมเกล้าวิเศษ (ท.จ.ว.)',
+      'ทุติยจุลจอมเกล้า (ท.จ.)', 'ตติยจุลจอมเกล้าวิเศษ (ต.จ.ว.)', 'ตติยจุลจอมเกล้า (ต.จ.)',
+      'ตติยานุจุลจอมเกล้า (ต.อ.จ.)', 'จตุตถจุลจอมเกล้า (จ.จ.)', 'รัตนวราภรณ์ (ร.ว.)',
+      'รามาธิบดี ชั้นที่ 1 เสนาคะบดี (ส.ร.)', 'มหาปรมาภรณ์ช้างเผือก (ม.ป.ช.)',
+      'มหาวชิรมงกุฎ (ม.ว.ม.)', 'ประถมาภรณ์ช้างเผือก (ป.ช.)', 'ประถมาภรณ์มงกุฎไทย (ป.ม.)',
+      'ปฐมดิเรกคุณาภรณ์ (ป.ภ.)', 'รามาธิบดี ชั้นที่ 2 มหาโยธิน (ม.ร.)',
+      'ทวีติยาภรณ์ช้างเผือก (ท.ช.)', 'ทวีติยาภรณ์มงกุฎไทย (ท.ม.)', 'ทุติยดิเรกคุณาภรณ์ (ท.ภ.)',
+      'รามาธิบดี ชั้นที่ 3 โยธิน (ย.ร.)', 'วัลลภาภรณ์ (ว.ภ.)', 'รามาธิบดี ชั้นที่ 4 อัศวิน (อ.ร.)',
+      'ตริตาภรณ์ช้างเผือก (ต.ช.)', 'ตริตาภรณ์มงกุฎไทย (ต.ม.)', 'ตติยดิเรกคุณาภรณ์ (ต.ภ.)',
+      'รามกีรติ ลูกเสือสดุดีชั้นพิเศษ', 'จัตุรถาภรณ์ช้างเผือก (จ.ช.)', 'จัตุรถาภรณ์มงกุฎไทย (จ.ม.)',
+      'จตุตถดิเรกคุณาภรณ์ (จ.ภ.)', 'เบญจมาภรณ์ช้างเผือก (บ.ช.)', 'เบญจมาภรณ์มงกุฎไทย (บ.ม.)',
+      'เบญจมดิเรกคุณาภรณ์ (บ.ภ.)', 'วชิรมาลา (ว.ม.ล.)'
     ];
 
     const ROYAL_HOUSEHOLD_MEDALS = [
-      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 1 (นปร.1)',
-      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 2 (นปร.2)',
-      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 3 (นปร.3)',
-      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 4 (นปร.4)',
-      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 5 (นปร.5)',
-      'เหรียญราชรุจิทอง รัชกาลที่ 1 (ร.จ.ท. 1)',
+      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 1 (นปร.1)', 'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 2 (นปร.2)',
+      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 3 (นปร.3)', 'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 4 (นปร.4)',
+      'เหรียญรัตนาภรณ์ รัชกาลที่ 1 ชั้นที่ 5 (นปร.5)', 'เหรียญราชรุจิทอง รัชกาลที่ 1 (ร.จ.ท. 1)',
       'เหรียญราชรุจิเงิน รัชกาลที่ 1 (ร.จ.ง. 1)'
     ];
 
     const BRAVERY_MEDALS = [
-      'เหรียญรามมาลาเข็มกล้ากลางสมร (ร.ม.ก.)',
-      'เหรียญรามมาลา (ร.ม.)',
-      'เหรียญกล้าหาญ (ร.ก.)',
-      'เหรียญดุษฎีมาลา เข็มกล้าหาญ (ร.ด.ม.(ก))',
-      'เหรียญชัยสมรภูมิ สงครามอินโดจีน (ช.ส.)',
-      'เหรียญชัยสมรภูมิ สงครามมหาเอเชียบูรพา (ช.ส.)',
-      'เหรียญชัยสมรภูมิ การร่วมรบกับสหประชาชาติ ณ ประเทศเกาหลี (ช.ส.)',
-      'เหรียญชัยสมรภูมิ การรบ ณ สาธารณรัฐเวียดนาม (ช.ส.)',
-      'เหรียญพิทักษ์เสรีชน ชั้นที่ 1 (ส.ช.1)',
-      'เหรียญพิทักษ์เสรีชน ชั้นที่ 2 ประเภทที่ 1 (ส.ช.2/1)',
-      'เหรียญราชนิยม (ร.น.)',
-      'เหรียญปราบฮ่อ (ร.ป.ฮ.)',
-      'เหรียญงานพระราชสงครามทวีปยุโรป',
-      'เหรียญพิทักษ์รัฐธรรมนูญ (พ.ร.ธ.)',
-      'เหรียญพิทักษ์เสรีชน ชั้นที่ 2 ประเภทที่ 2 (ส.ช.2/2)',
-      'เหรียญศานติมาลา (ศ.ม.)'
+      'เหรียญรามมาลาเข็มกล้ากลางสมร (ร.ม.ก.)', 'เหรียญรามมาลา (ร.ม.)', 'เหรียญกล้าหาญ (ร.ก.)',
+      'เหรียญดุษฎีมาลา เข็มกล้าหาญ (ร.ด.ม.(ก))', 'เหรียญชัยสมรภูมิ สงครามอินโดจีน (ช.ส.)',
+      'เหรียญชัยสมรภูมิ สงครามมหาเอเชียบูรพา (ช.ส.)', 'เหรียญชัยสมรภูมิ การร่วมรบกับสหประชาชาติ ณ ประเทศเกาหลี (ช.ส.)',
+      'เหรียญชัยสมรภูมิ การรบ ณ สาธารณรัฐเวียดนาม (ช.ส.)', 'เหรียญพิทักษ์เสรีชน ชั้นที่ 1 (ส.ช.1)',
+      'เหรียญพิทักษ์เสรีชน ชั้นที่ 2 ประเภทที่ 1 (ส.ช.2/1)', 'เหรียญราชนิยม (ร.น.)',
+      'เหรียญปราบฮ่อ (ร.ป.ฮ.)', 'เหรียญงานพระราชสงครามทวีปยุโรป', 'เหรียญพิทักษ์รัฐธรรมนูญ (พ.ร.ธ.)',
+      'เหรียญพิทักษ์เสรีชน ชั้นที่ 2 ประเภทที่ 2 (ส.ช.2/2)', 'เหรียญศานติมาลา (ศ.ม.)'
     ];
 
     const SERVICE_MEDALS = [
-      'เหรียญดุษฎีมาลา เข็มราชการแผ่นดิน (ร.ด.ม.(ผ))',
-      'เหรียญดุษฎีมาลา เข็มศิลปวิทยา (ร.ด.ม.(ศ))',
-      'เหรียญช่วยราชการเขตภายใน สงครามอินโดจีน (ช.ร.)',
-      'เหรียญช่วยราชการเขตภายใน สงครามมหาเอเชียบูรพา (ช.ร.)',
-      'เหรียญราชการชายแดน (ช.ด.)',
-      'เหรียญทองช้างเผือก (ร.ท.ช.)',
-      'เหรียญทองมงกุฎไทย (ร.ท.ม.)',
-      'เหรียญทองดิเรกคุณาภรณ์ (ร.ท.ภ.)',
-      'เหรียญเงินช้างเผือก (ร.ง.ช.)',
-      'เหรียญเงินมงกุฎไทย (ร.ง.ม.)',
-      'เหรียญเงินดิเรกคุณาภรณ์ (ร.ง.ภ.)',
-      'เหรียญจักรมาลา (ร.จ.ม.)',
-      'เหรียญจักรพรรดิมาลา (ร.จ.พ.)',
-      'เหรียญศารทูลมาลา (ร.ศ.ท.)',
-      'เหรียญบุษปมาลา (ร.บ.ม.)',
-      'เหรียญลูกเสือสรรเสริญ ชั้นที่ 1',
-      'เหรียญลูกเสือสรรเสริญ ชั้นที่ 2',
-      'เหรียญลูกเสือสรรเสริญ ชั้นที่ 3',
-      'เหรียญลูกเสือสดุดี ชั้นที่ 1',
-      'เหรียญลูกเสือสดุดี ชั้นที่ 2',
-      'เหรียญลูกเสือสดุดี ชั้นที่ 3',
-      'เหรียญลูกเสือยั่งยืน'
+      'เหรียญดุษฎีมาลา เข็มราชการแผ่นดิน (ร.ด.ม.(ผ))', 'เหรียญดุษฎีมาลา เข็มศิลปวิทยา (ร.ด.ม.(ศ))',
+      'เหรียญช่วยราชการเขตภายใน สงครามอินโดจีน (ช.ร.)', 'เหรียญช่วยราชการเขตภายใน สงครามมหาเอเชียบูรพา (ช.ร.)',
+      'เหรียญราชการชายแดน (ช.ด.)', 'เหรียญทองช้างเผือก (ร.ท.ช.)', 'เหรียญทองมงกุฎไทย (ร.ท.ม.)',
+      'เหรียญทองดิเรกคุณาภรณ์ (ร.ท.ภ.)', 'เหรียญเงินช้างเผือก (ร.ง.ช.)', 'เหรียญเงินมงกุฎไทย (ร.ง.ม.)',
+      'เหรียญเงินดิเรกคุณาภรณ์ (ร.ง.ภ.)', 'เหรียญจักรมาลา (ร.จ.ม.)', 'เหรียญจักรพรรดิมาลา (ร.จ.พ.)',
+      'เหรียญศารทูลมาลา (ร.ศ.ท.)', 'เหรียญบุษปมาลา (ร.บ.ม.)', 'เหรียญลูกเสือสรรเสริญ ชั้นที่ 1',
+      'เหรียญลูกเสือสรรเสริญ ชั้นที่ 2', 'เหรียญลูกเสือสรรเสริญ ชั้นที่ 3', 'เหรียญลูกเสือสดุดี ชั้นที่ 1',
+      'เหรียญลูกเสือสดุดี ชั้นที่ 2', 'เหรียญลูกเสือสดุดี ชั้นที่ 3', 'เหรียญลูกเสือยั่งยืน'
     ];
 
     let isAdminLoggedIn = false;
@@ -813,34 +761,26 @@
     }
 
     async function syncFromSupabase() {
-      if (!SUPABASE_URL || !SUPABASE_KEY || SUPABASE_KEY === 'ใส่_PUBLISHABLE_KEY_ตรงนี้') {
-        showFeedback('lookup-feedback', 'ยังไม่ได้ใส่ Publishable Key ของ Supabase ในโค้ด', 'error');
-        return;
-      }
-
       try {
         const [pRes, rRes] = await Promise.all([
           fetch(`${SUPABASE_URL}/rest/v1/personnel?select=code,data`, { headers: getSupabaseHeaders() }),
           fetch(`${SUPABASE_URL}/rest/v1/reports?select=id,data&order=created_at.desc`, { headers: getSupabaseHeaders() })
         ]);
-
         if (pRes.ok) {
           const pRows = await pRes.json();
           personnelCache = pRows.map(row => ({ ...(row.data || {}), code: row.code }));
         }
-
         if (rRes.ok) {
           const rRows = await rRes.json();
           reportsCache = rRows.map(row => ({ ...(row.data || {}), id: row.id }));
         }
-
         updatePendingBadge();
         if (isAdminLoggedIn) {
           renderAdminReports();
           renderAdminPersonnelTable();
         }
       } catch (err) {
-        showFeedback('lookup-feedback', 'เชื่อมต่อฐานข้อมูล Supabase ไม่สำเร็จ กรุณาตรวจสอบ URL และคีย์', 'error');
+        showFeedback('lookup-feedback', 'เชื่อมต่อฐานข้อมูล Supabase ไม่สำเร็จ', 'error');
       }
     }
 
@@ -848,11 +788,7 @@
       const res = await fetch(`${SUPABASE_URL}/rest/v1/personnel`, {
         method: 'POST',
         headers: getSupabaseHeaders(),
-        body: JSON.stringify([{
-          code: String(record.code).trim(),
-          data: record,
-          updated_at: new Date().toISOString()
-        }])
+        body: JSON.stringify([{ code: String(record.code).trim(), data: record, updated_at: new Date().toISOString() }])
       });
       if (!res.ok) throw new Error('บันทึกข้อมูลข้าราชการไม่สำเร็จ');
       await syncFromSupabase();
@@ -871,11 +807,7 @@
       const res = await fetch(`${SUPABASE_URL}/rest/v1/reports`, {
         method: 'POST',
         headers: getSupabaseHeaders(),
-        body: JSON.stringify([{
-          id: String(report.id),
-          data: report,
-          created_at: report.createdAt || new Date().toISOString()
-        }])
+        body: JSON.stringify([{ id: String(report.id), data: report, created_at: report.createdAt || new Date().toISOString() }])
       });
       if (!res.ok) throw new Error('บันทึกรายงานไม่สำเร็จ');
       await syncFromSupabase();
@@ -898,37 +830,26 @@
 
     function escapeHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
     function showFeedback(elId, message, type = 'info') {
       const el = document.getElementById(elId);
       if (!el) return;
-      el.classList.remove(
-        'hidden',
-        'bg-rose-500/10', 'border-rose-500/30', 'text-rose-300',
+      el.classList.remove('hidden', 'bg-rose-500/10', 'border-rose-500/30', 'text-rose-300',
         'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300',
-        'bg-amber-500/10', 'border-amber-500/30', 'text-amber-300'
-      );
-      if (type === 'error') {
-        el.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-300');
-      } else if (type === 'success') {
-        el.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
-      } else {
-        el.classList.add('bg-amber-500/10', 'border-amber-500/30', 'text-amber-300');
-      }
+        'bg-amber-500/10', 'border-amber-500/30', 'text-amber-300');
+      if (type === 'error') el.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-300');
+      else if (type === 'success') el.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
+      else el.classList.add('bg-amber-500/10', 'border-amber-500/30', 'text-amber-300');
       el.textContent = message;
     }
 
     function populateSelectOptions() {
       const rankSelect = document.getElementById('pm-rank');
       if (rankSelect) {
-        const uniqueRanks = [...new Set(MILITARY_POLICE_RANKS)];
-        rankSelect.innerHTML = uniqueRanks.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+        rankSelect.innerHTML = [...new Set(MILITARY_POLICE_RANKS)].map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
       }
       fillMultiSelect('pm-decorations', ROYAL_DECORATIONS);
       fillMultiSelect('pm-royal-medals', ROYAL_HOUSEHOLD_MEDALS);
@@ -938,23 +859,19 @@
 
     function fillMultiSelect(id, items) {
       const el = document.getElementById(id);
-      if (!el) return;
-      el.innerHTML = items.map(item => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join('');
+      if (el) el.innerHTML = items.map(item => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join('');
     }
 
     function getSelectedValues(id) {
       const el = document.getElementById(id);
-      if (!el) return [];
-      return Array.from(el.selectedOptions).map(opt => opt.value);
+      return el ? Array.from(el.selectedOptions).map(opt => opt.value) : [];
     }
 
     function setSelectedValues(id, values = []) {
       const el = document.getElementById(id);
       if (!el) return;
       const set = new Set(values);
-      Array.from(el.options).forEach(opt => {
-        opt.selected = set.has(opt.value);
-      });
+      Array.from(el.options).forEach(opt => { opt.selected = set.has(opt.value); });
     }
 
     function enterWebsite() {
@@ -970,8 +887,7 @@
     }
 
     function switchTab(tabName) {
-      const sections = ['lookup', 'report', 'admin', 'contact'];
-      sections.forEach(name => {
+      ['lookup', 'report', 'admin', 'contact'].forEach(name => {
         document.getElementById(`section-${name}`)?.classList.toggle('hidden', name !== tabName);
         const navBtn = document.getElementById(`nav-${name}`);
         if (navBtn) {
@@ -980,41 +896,30 @@
             : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-obsidian-850 text-slate-200 border border-obsidian-700 hover:border-royal-500/50 inline-flex items-center gap-1.5';
         }
       });
-
-      if (tabName === 'admin') {
-        renderAdminWorkspace();
-      }
+      if (tabName === 'admin') renderAdminWorkspace();
     }
 
     function updatePendingBadge() {
       const pendingCount = reportsCache.filter(r => r.status === 'pending').length;
       const badge = document.getElementById('pending-badge');
       if (!badge) return;
-      if (pendingCount > 0) {
-        badge.textContent = pendingCount;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
+      badge.textContent = pendingCount;
+      badge.classList.toggle('hidden', pendingCount <= 0);
     }
 
     async function handleLookupSubmit(event) {
       event.preventDefault();
       await syncFromSupabase();
-
       const code = document.getElementById('lookup-id-input').value.trim();
       const person = personnelCache.find(p => String(p.code).trim() === code);
       const resultCard = document.getElementById('lookup-result');
-
       if (!person) {
         resultCard.classList.add('hidden');
         showFeedback('lookup-feedback', 'ไม่พบข้อมูลเลขประจำตัวนี้ในระบบ', 'error');
         return;
       }
-
       document.getElementById('lookup-feedback').classList.add('hidden');
       resultCard.classList.remove('hidden');
-
       document.getElementById('res-code').textContent = person.code;
       document.getElementById('res-fullname').textContent = person.fullname || '-';
       document.getElementById('res-rank-or-c').textContent = person.category === 'military_police'
@@ -1024,222 +929,120 @@
       document.getElementById('res-agency').textContent = person.agency || '-';
       document.getElementById('res-affiliation').textContent = person.affiliation || '-';
       document.getElementById('res-points').textContent = Number(person.points || 0).toLocaleString('th-TH');
-
       const historyList = Array.isArray(person.history) ? person.history : [];
       document.getElementById('res-history-summary').textContent = `ประวัติที่บันทึก ${historyList.length} รายการ`;
-
-      document.getElementById('res-decorations').textContent = (person.decorations && person.decorations.length) ? person.decorations.join(', ') : '-';
-      document.getElementById('res-royal-medals').textContent = (person.royalMedals && person.royalMedals.length) ? person.royalMedals.join(', ') : '-';
-      document.getElementById('res-bravery-medals').textContent = (person.braveryMedals && person.braveryMedals.length) ? person.braveryMedals.join(', ') : '-';
-      document.getElementById('res-service-medals').textContent = (person.serviceMedals && person.serviceMedals.length) ? person.serviceMedals.join(', ') : '-';
-
+      document.getElementById('res-decorations').textContent = person.decorations?.length ? person.decorations.join(', ') : '-';
+      document.getElementById('res-royal-medals').textContent = person.royalMedals?.length ? person.royalMedals.join(', ') : '-';
+      document.getElementById('res-bravery-medals').textContent = person.braveryMedals?.length ? person.braveryMedals.join(', ') : '-';
+      document.getElementById('res-service-medals').textContent = person.serviceMedals?.length ? person.serviceMedals.join(', ') : '-';
       const historyContainer = document.getElementById('res-history');
-      if (!historyList.length) {
-        historyContainer.innerHTML = '<div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4 text-xs text-slate-400">ยังไม่มีประวัติการปฏิบัติหน้าที่</div>';
-      } else {
-        historyContainer.innerHTML = historyList.map(item => `
-          <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
-            <div>
-              <div class="font-semibold text-white">${escapeHtml(item.description || 'การปฏิบัติหน้าที่')}</div>
-              <div class="text-xs text-slate-400 mt-0.5">วันที่ ${escapeHtml(item.date || '-')} | เวลา ${escapeHtml(item.startTime || '-')} - ${escapeHtml(item.endTime || '-')}</div>
+      historyContainer.innerHTML = !historyList.length
+        ? '<div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4 text-xs text-slate-400">ยังไม่มีประวัติการปฏิบัติหน้าที่</div>'
+        : historyList.map(item => `
+            <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+              <div>
+                <div class="font-semibold text-white">${escapeHtml(item.description || 'การปฏิบัติหน้าที่')}</div>
+                <div class="text-xs text-slate-400 mt-0.5">วันที่ ${escapeHtml(item.date || '-')} | เวลา ${escapeHtml(item.startTime || '-')} - ${escapeHtml(item.endTime || '-')}</div>
+              </div>
+              <div class="font-mono font-bold text-royal-400 shrink-0">${Number(item.awardedPoints || 0) >= 0 ? '+' : ''}${Number(item.awardedPoints || 0)} คะแนน</div>
             </div>
-            <div class="font-mono font-bold text-royal-400 shrink-0">
-              ${Number(item.awardedPoints || 0) >= 0 ? '+' : ''}${Number(item.awardedPoints || 0)} คะแนน
-            </div>
-          </div>
-        `).join('');
-      }
+          `).join('');
     }
 
     function handleEvidenceFileChange(event) {
-      const file = event.target.files && event.target.files[0];
+      const file = event.target.files?.[0];
       const wrap = document.getElementById('rep-evidence-preview-wrap');
       const img = document.getElementById('rep-evidence-preview');
-
-      if (!file) {
-        currentEvidenceDataUrl = '';
-        wrap.classList.add('hidden');
-        return;
-      }
-
+      if (!file) { currentEvidenceDataUrl = ''; wrap.classList.add('hidden'); return; }
       const reader = new FileReader();
-      reader.onload = () => {
-        currentEvidenceDataUrl = reader.result;
-        img.src = currentEvidenceDataUrl;
-        wrap.classList.remove('hidden');
-      };
+      reader.onload = () => { currentEvidenceDataUrl = reader.result; img.src = currentEvidenceDataUrl; wrap.classList.remove('hidden'); };
       reader.readAsDataURL(file);
     }
 
     async function handleDutyReportSubmit(event) {
       event.preventDefault();
       await syncFromSupabase();
-
       const code = document.getElementById('rep-code').value.trim();
       const fullname = document.getElementById('rep-fullname').value.trim();
       const description = document.getElementById('rep-description').value.trim();
       const date = document.getElementById('rep-date').value;
       const startTime = document.getElementById('rep-start').value;
       const endTime = document.getElementById('rep-end').value;
-
       const matchedPerson = personnelCache.find(p => String(p.code).trim() === code);
-      if (!matchedPerson) {
-        showFeedback('report-feedback', 'ไม่พบเลขประจำตัวนี้ในระบบ ไม่สามารถส่งรายงานการปฏิบัติหน้าที่ได้', 'error');
-        return;
-      }
-
-      if (String(matchedPerson.fullname).trim() !== fullname) {
-        showFeedback('report-feedback', 'ชื่อ - นามสกุล ไม่ตรงกับข้อมูลของเลขประจำตัวนี้ในระบบ', 'error');
-        return;
-      }
-
-      if (!currentEvidenceDataUrl) {
-        showFeedback('report-feedback', 'กรุณาแนบภาพหลักฐานก่อนยืนยันการส่งรายงาน', 'error');
-        return;
-      }
-
-      const newReport = {
-        id: `REP-${Date.now()}`,
-        code: matchedPerson.code,
-        fullname: matchedPerson.fullname,
-        description,
-        date,
-        startTime,
-        endTime,
-        evidence: currentEvidenceDataUrl,
-        status: 'pending',
-        createdAt: new Date().toISOString()
-      };
-
+      if (!matchedPerson) { showFeedback('report-feedback', 'ไม่พบเลขประจำตัวนี้ในระบบ', 'error'); return; }
+      if (String(matchedPerson.fullname).trim() !== fullname) { showFeedback('report-feedback', 'ชื่อ - นามสกุล ไม่ตรงกับข้อมูลในระบบ', 'error'); return; }
+      if (!currentEvidenceDataUrl) { showFeedback('report-feedback', 'กรุณาแนบภาพหลักฐาน', 'error'); return; }
       try {
-        await saveReportRecord(newReport);
+        await saveReportRecord({
+          id: `REP-${Date.now()}`, code: matchedPerson.code, fullname: matchedPerson.fullname,
+          description, date, startTime, endTime, evidence: currentEvidenceDataUrl,
+          status: 'pending', createdAt: new Date().toISOString()
+        });
         document.getElementById('duty-report-form').reset();
         currentEvidenceDataUrl = '';
         document.getElementById('rep-evidence-preview-wrap').classList.add('hidden');
-        showFeedback('report-feedback', 'ส่งรายงานเข้าสู่ฐานข้อมูลเรียบร้อยแล้ว รอผู้ดูแลตรวจสอบและอนุมัติ', 'success');
+        showFeedback('report-feedback', 'ส่งรายงานเข้าสู่ฐานข้อมูลเรียบร้อยแล้ว', 'success');
       } catch (err) {
-        showFeedback('report-feedback', 'บันทึกรายงานลงฐานข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'error');
+        showFeedback('report-feedback', 'บันทึกรายงานไม่สำเร็จ', 'error');
       }
     }
 
-    function openAdminTabOrModal() {
-      switchTab('admin');
-      if (!isAdminLoggedIn) {
-        openAdminLoginModal();
-      }
-    }
-
+    function openAdminTabOrModal() { switchTab('admin'); if (!isAdminLoggedIn) openAdminLoginModal(); }
     function openAdminLoginModal() {
       document.getElementById('admin-passcode-input').value = '';
       document.getElementById('admin-login-error').classList.add('hidden');
       document.getElementById('admin-login-modal').classList.remove('hidden');
       document.getElementById('admin-passcode-input').focus();
     }
-
-    function closeAdminLoginModal() {
-      document.getElementById('admin-login-modal').classList.add('hidden');
-    }
-
+    function closeAdminLoginModal() { document.getElementById('admin-login-modal').classList.add('hidden'); }
     function handleAdminLogin(event) {
       event.preventDefault();
-      const passcodeInput = document.getElementById('admin-passcode-input');
-      const errorEl = document.getElementById('admin-login-error');
-      if (passcodeInput.value.trim() === ADMIN_PASSCODE) {
-        isAdminLoggedIn = true;
-        errorEl.classList.add('hidden');
-        closeAdminLoginModal();
-        showToast('เข้าสู่ระบบผู้ดูแลสำเร็จ', 'success');
-        renderAdminWorkspace();
-        syncFromSupabase();
+      const input = document.getElementById('admin-passcode-input');
+      const err = document.getElementById('admin-login-error');
+      if (input.value.trim() === ADMIN_PASSCODE) {
+        isAdminLoggedIn = true; err.classList.add('hidden'); closeAdminLoginModal();
+        showToast('เข้าสู่ระบบผู้ดูแลสำเร็จ', 'success'); renderAdminWorkspace(); syncFromSupabase();
       } else {
-        errorEl.textContent = 'รหัสผ่านผู้ดูแลไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
-        errorEl.classList.remove('hidden');
-        passcodeInput.focus();
+        err.textContent = 'รหัสผ่านผู้ดูแลไม่ถูกต้อง'; err.classList.remove('hidden'); input.focus();
       }
     }
-
-    function logoutAdmin() {
-      isAdminLoggedIn = false;
-      showToast('ออกจากระบบผู้ดูแลเรียบร้อยแล้ว', 'info');
-      renderAdminWorkspace();
-    }
-
+    function logoutAdmin() { isAdminLoggedIn = false; showToast('ออกจากระบบผู้ดูแลแล้ว', 'info'); renderAdminWorkspace(); }
     function renderAdminWorkspace() {
-      const lockedCard = document.getElementById('admin-locked-card');
-      const workspace = document.getElementById('admin-workspace');
-      if (!lockedCard || !workspace) return;
-
-      if (!isAdminLoggedIn) {
-        lockedCard.classList.remove('hidden');
-        workspace.classList.add('hidden');
-        return;
-      }
-
-      lockedCard.classList.add('hidden');
-      workspace.classList.remove('hidden');
-      renderAdminReports();
-      renderAdminPersonnelTable();
+      document.getElementById('admin-locked-card')?.classList.toggle('hidden', isAdminLoggedIn);
+      document.getElementById('admin-workspace')?.classList.toggle('hidden', !isAdminLoggedIn);
+      if (isAdminLoggedIn) { renderAdminReports(); renderAdminPersonnelTable(); }
     }
 
     function renderAdminReports() {
       const container = document.getElementById('admin-reports-list');
       const countBadge = document.getElementById('admin-pending-count');
       if (!container) return;
-
       const pendingCount = reportsCache.filter(r => r.status === 'pending').length;
-      if (countBadge) {
-        countBadge.textContent = `${pendingCount} รายการรออนุมัติ`;
-      }
-
+      if (countBadge) countBadge.textContent = `${pendingCount} รายการรออนุมัติ`;
       if (!reportsCache.length) {
-        container.innerHTML = '<div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-6 text-center text-sm text-slate-400">ยังไม่มีรายงานที่ส่งเข้ามาในระบบขณะนี้</div>';
+        container.innerHTML = '<div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-6 text-center text-sm text-slate-400">ยังไม่มีรายงานในระบบ</div>';
         return;
       }
-
       container.innerHTML = reportsCache.map(report => {
         const status = report.status || 'pending';
         const badgeText = status === 'approved' ? 'อนุมัติแล้ว' : status === 'rejected' ? 'ไม่อนุมัติ' : 'รออนุมัติ';
-        const badgeStyle = status === 'approved'
-          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
-          : status === 'rejected'
-          ? 'bg-rose-500/15 text-rose-300 border-rose-500/40'
+        const badgeStyle = status === 'approved' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+          : status === 'rejected' ? 'bg-rose-500/15 text-rose-300 border-rose-500/40'
           : 'bg-amber-500/15 text-amber-300 border-amber-500/40';
-
         return `
           <div class="rounded-xl bg-obsidian-950 border border-obsidian-800 p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="text-xs font-mono text-royal-400">${escapeHtml(report.code)}</span>
-                <span class="mx-1.5 text-slate-600">•</span>
-                <span class="font-bold text-white">${escapeHtml(report.fullname)}</span>
-              </div>
+              <div><span class="text-xs font-mono text-royal-400">${escapeHtml(report.code)}</span><span class="mx-1.5 text-slate-600">•</span><span class="font-bold text-white">${escapeHtml(report.fullname)}</span></div>
               <span class="px-3 py-1 text-xs font-semibold rounded-full border ${badgeStyle}">${badgeText}</span>
             </div>
-
             <p class="text-sm text-slate-300 whitespace-pre-line">${escapeHtml(report.description)}</p>
             <div class="text-xs text-slate-400">วันที่ ${escapeHtml(report.date || '-')} | เวลา ${escapeHtml(report.startTime || '-')} - ${escapeHtml(report.endTime || '-')}</div>
-
-            ${report.evidence ? `
-              <div>
-                <img src="${report.evidence}" alt="หลักฐาน" class="max-h-48 rounded-lg border border-obsidian-700 object-contain bg-obsidian-900" />
-              </div>
-            ` : ''}
-
+            ${report.evidence ? `<div><img src="${report.evidence}" alt="หลักฐาน" class="max-h-48 rounded-lg border border-obsidian-700 object-contain bg-obsidian-900" /></div>` : ''}
             ${status === 'pending' ? `
               <div class="pt-2 flex flex-wrap items-center gap-2">
-                <input
-                  id="pts-${escapeHtml(report.id)}"
-                  type="number"
-                  value="10"
-                  placeholder="คะแนน"
-                  class="w-24 px-3 py-1.5 rounded-lg bg-obsidian-900 border border-obsidian-700 text-xs font-mono text-white"
-                />
-                <button type="button" onclick="reviewReport('${escapeHtml(report.id)}', 'approved')" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 text-xs font-bold cursor-pointer">
-                  อนุมัติและให้คะแนน
-                </button>
-                <button type="button" onclick="reviewReport('${escapeHtml(report.id)}', 'rejected')" class="px-3.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-semibold cursor-pointer">
-                  ไม่อนุมัติ
-                </button>
+                <input id="pts-${escapeHtml(report.id)}" type="number" value="10" class="w-24 px-3 py-1.5 rounded-lg bg-obsidian-900 border border-obsidian-700 text-xs font-mono text-white" />
+                <button type="button" onclick="reviewReport('${escapeHtml(report.id)}', 'approved')" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 text-xs font-bold cursor-pointer">อนุมัติและให้คะแนน</button>
+                <button type="button" onclick="reviewReport('${escapeHtml(report.id)}', 'rejected')" class="px-3.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-semibold cursor-pointer">ไม่อนุมัติ</button>
               </div>
             ` : ''}
           </div>
@@ -1250,99 +1053,61 @@
     async function reviewReport(reportId, decision) {
       const report = reportsCache.find(r => String(r.id) === String(reportId));
       if (!report) return;
-
-      const ptsInput = document.getElementById(`pts-${reportId}`);
-      const awardedPoints = decision === 'approved' ? Number(ptsInput ? ptsInput.value : 0) || 0 : 0;
-
-      const updatedReport = {
-        ...report,
-        status: decision,
-        awardedPoints,
-        reviewedAt: new Date().toISOString()
-      };
-
+      const awardedPoints = decision === 'approved' ? Number(document.getElementById(`pts-${reportId}`)?.value || 0) || 0 : 0;
       try {
         if (decision === 'approved') {
           const person = personnelCache.find(p => String(p.code).trim() === String(report.code).trim());
           if (person) {
-            const updatedPerson = {
+            await savePersonnelRecord({
               ...person,
               points: Number(person.points || 0) + awardedPoints,
-              history: [
-                {
-                  description: report.description,
-                  date: report.date,
-                  startTime: report.startTime,
-                  endTime: report.endTime,
-                  awardedPoints
-                },
-                ...(Array.isArray(person.history) ? person.history : [])
-              ]
-            };
-            await savePersonnelRecord(updatedPerson);
+              history: [{ description: report.description, date: report.date, startTime: report.startTime, endTime: report.endTime, awardedPoints }, ...(person.history || [])]
+            });
           }
         }
-
-        await saveReportRecord(updatedReport);
-        showToast(decision === 'approved' ? `อนุมัติและเพิ่ม ${awardedPoints} คะแนนแล้ว` : 'ปฏิเสธรายงานเรียบร้อยแล้ว', 'success');
-      } catch (err) {
-        showToast('อัปเดตสถานะรายงานไม่สำเร็จ', 'error');
-      }
+        await saveReportRecord({ ...report, status: decision, awardedPoints, reviewedAt: new Date().toISOString() });
+        showToast(decision === 'approved' ? `อนุมัติและเพิ่ม ${awardedPoints} คะแนนแล้ว` : 'ปฏิเสธรายงานแล้ว', 'success');
+      } catch (err) { showToast('อัปเดตสถานะรายงานไม่สำเร็จ', 'error'); }
     }
 
     function toggleRankOrCFields() {
-      const category = document.getElementById('pm-category').value;
-      const cWrap = document.getElementById('pm-c-wrap');
-      const rankWrap = document.getElementById('pm-rank-wrap');
-      if (category === 'military_police') {
-        cWrap.classList.add('hidden');
-        rankWrap.classList.remove('hidden');
-      } else {
-        cWrap.classList.remove('hidden');
-        rankWrap.classList.add('hidden');
-      }
+      const isMP = document.getElementById('pm-category').value === 'military_police';
+      document.getElementById('pm-c-wrap').classList.toggle('hidden', isMP);
+      document.getElementById('pm-rank-wrap').classList.toggle('hidden', !isMP);
     }
 
     function openPersonnelModal(code = null) {
       const form = document.getElementById('personnel-form');
       form.reset();
       document.getElementById('personnel-form-error').classList.add('hidden');
-
       if (code) {
-        const person = personnelCache.find(p => String(p.code) === String(code));
-        if (!person) return;
+        const p = personnelCache.find(item => String(item.code) === String(code));
+        if (!p) return;
         document.getElementById('personnel-modal-title').textContent = 'แก้ไขข้อมูลข้าราชการ';
-        document.getElementById('pm-editing-code').value = person.code;
-        document.getElementById('pm-code').value = person.code;
-        document.getElementById('pm-fullname').value = person.fullname || '';
-        document.getElementById('pm-category').value = person.category || 'civil';
-        document.getElementById('pm-c-level').value = person.cLevel || '';
-        document.getElementById('pm-rank').value = person.rank || '';
-        document.getElementById('pm-points').value = person.points ?? 0;
-        document.getElementById('pm-position').value = person.position || '';
-        document.getElementById('pm-agency').value = person.agency || '';
-        document.getElementById('pm-affiliation').value = person.affiliation || '';
-        setSelectedValues('pm-decorations', person.decorations || []);
-        setSelectedValues('pm-royal-medals', person.royalMedals || []);
-        setSelectedValues('pm-bravery-medals', person.braveryMedals || []);
-        setSelectedValues('pm-service-medals', person.serviceMedals || []);
+        document.getElementById('pm-editing-code').value = p.code;
+        document.getElementById('pm-fullname').value = p.fullname || '';
+        document.getElementById('pm-category').value = p.category || 'civil';
+        document.getElementById('pm-c-level').value = p.cLevel || '';
+        document.getElementById('pm-rank').value = p.rank || '';
+        document.getElementById('pm-points').value = p.points ?? 0;
+        document.getElementById('pm-position').value = p.position || '';
+        document.getElementById('pm-agency').value = p.agency || '';
+        document.getElementById('pm-affiliation').value = p.affiliation || '';
+        setSelectedValues('pm-decorations', p.decorations || []);
+        setSelectedValues('pm-royal-medals', p.royalMedals || []);
+        setSelectedValues('pm-bravery-medals', p.braveryMedals || []);
+        setSelectedValues('pm-service-medals', p.serviceMedals || []);
       } else {
         document.getElementById('personnel-modal-title').textContent = 'เพิ่มข้อมูลข้าราชการ';
         document.getElementById('pm-editing-code').value = '';
         document.getElementById('pm-points').value = 0;
-        setSelectedValues('pm-decorations', []);
-        setSelectedValues('pm-royal-medals', []);
-        setSelectedValues('pm-bravery-medals', []);
-        setSelectedValues('pm-service-medals', []);
+        ['pm-decorations', 'pm-royal-medals', 'pm-bravery-medals', 'pm-service-medals'].forEach(id => setSelectedValues(id, []));
       }
-
       toggleRankOrCFields();
       document.getElementById('personnel-modal').classList.remove('hidden');
     }
 
-    function closePersonnelModal() {
-      document.getElementById('personnel-modal').classList.add('hidden');
-    }
+    function closePersonnelModal() { document.getElementById('personnel-modal').classList.add('hidden'); }
 
     async function handleSavePersonnel(event) {
       event.preventDefault();
@@ -1357,88 +1122,53 @@
       const agency = document.getElementById('pm-agency').value.trim();
       const affiliation = document.getElementById('pm-affiliation').value.trim();
       const errorEl = document.getElementById('personnel-form-error');
-
-      const duplicate = personnelCache.find(p => String(p.code).trim() === code && String(p.code).trim() !== editingCode);
-      if (duplicate) {
-        errorEl.textContent = 'เลขประจำตัวนี้มีอยู่ในระบบแล้ว';
-        errorEl.classList.remove('hidden');
-        return;
+      if (personnelCache.some(p => String(p.code).trim() === code && String(p.code).trim() !== editingCode)) {
+        errorEl.textContent = 'เลขประจำตัวนี้มีอยู่ในระบบแล้ว'; errorEl.classList.remove('hidden'); return;
       }
-
-      const existingPerson = editingCode ? personnelCache.find(p => String(p.code).trim() === editingCode) : null;
-      const existingHistory = existingPerson && Array.isArray(existingPerson.history) ? existingPerson.history : [];
-
-      const record = {
-        code,
-        fullname,
-        category,
-        cLevel: category === 'civil' ? cLevel : '',
-        rank: category === 'military_police' ? rank : '',
-        points,
-        position,
-        agency,
-        affiliation,
-        decorations: getSelectedValues('pm-decorations'),
-        royalMedals: getSelectedValues('pm-royal-medals'),
-        braveryMedals: getSelectedValues('pm-bravery-medals'),
-        serviceMedals: getSelectedValues('pm-service-medals'),
-        history: existingHistory
-      };
-
+      const existing = editingCode ? personnelCache.find(p => String(p.code).trim() === editingCode) : null;
       try {
-        if (editingCode && editingCode !== code) {
-          await deletePersonnelRecord(editingCode);
-        }
-        await savePersonnelRecord(record);
+        if (editingCode && editingCode !== code) await deletePersonnelRecord(editingCode);
+        await savePersonnelRecord({
+          code, fullname, category, cLevel: category === 'civil' ? cLevel : '',
+          rank: category === 'military_police' ? rank : '', points, position, agency, affiliation,
+          decorations: getSelectedValues('pm-decorations'), royalMedals: getSelectedValues('pm-royal-medals'),
+          braveryMedals: getSelectedValues('pm-bravery-medals'), serviceMedals: getSelectedValues('pm-service-medals'),
+          history: existing?.history || []
+        });
         closePersonnelModal();
         showToast('บันทึกข้อมูลลง Supabase เรียบร้อยแล้ว', 'success');
       } catch (err) {
-        errorEl.textContent = 'บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
-        errorEl.classList.remove('hidden');
+        errorEl.textContent = 'บันทึกข้อมูลไม่สำเร็จ'; errorEl.classList.remove('hidden');
       }
     }
 
     async function deletePersonnel(code) {
-      try {
-        await deletePersonnelRecord(code);
-        showToast('ลบข้อมูลข้าราชการเรียบร้อยแล้ว', 'info');
-      } catch (err) {
-        showToast('ลบข้อมูลไม่สำเร็จ', 'error');
-      }
+      try { await deletePersonnelRecord(code); showToast('ลบข้อมูลข้าราชการแล้ว', 'info'); }
+      catch (err) { showToast('ลบข้อมูลไม่สำเร็จ', 'error'); }
     }
 
     function renderAdminPersonnelTable() {
       const tbody = document.getElementById('admin-personnel-tbody');
       if (!tbody) return;
-
       const query = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
-      const list = personnelCache.filter(p => {
-        if (!query) return true;
-        return [p.code, p.fullname, p.rank, p.cLevel, p.position, p.agency, p.affiliation]
-          .some(val => String(val || '').toLowerCase().includes(query));
-      });
-
+      const list = personnelCache.filter(p => !query || [p.code, p.fullname, p.rank, p.cLevel, p.position, p.agency, p.affiliation].some(v => String(v || '').toLowerCase().includes(query)));
       if (!list.length) {
         tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">ไม่พบข้อมูลข้าราชการในระบบ</td></tr>';
         return;
       }
-
-      tbody.innerHTML = list.map(p => {
-        const rankOrC = p.category === 'military_police' ? (p.rank || '-') : (p.cLevel || '-');
-        return `
-          <tr class="hover:bg-obsidian-850/60">
-            <td class="py-3 px-3 font-mono text-royal-300">${escapeHtml(p.code)}</td>
-            <td class="py-3 px-3 font-semibold text-white">${escapeHtml(p.fullname)}</td>
-            <td class="py-3 px-3 text-slate-300">${escapeHtml(rankOrC)}</td>
-            <td class="py-3 px-3 text-slate-300">${escapeHtml(p.position ? `${p.position} / ${p.agency}` : p.agency)}</td>
-            <td class="py-3 px-3 text-right font-mono font-bold text-royal-400">${Number(p.points || 0).toLocaleString('th-TH')}</td>
-            <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
-              <button type="button" onclick="openPersonnelModal('${escapeHtml(p.code)}')" class="px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-royal-300 border border-obsidian-700 text-xs cursor-pointer">แก้ไข</button>
-              <button type="button" onclick="deletePersonnel('${escapeHtml(p.code)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs cursor-pointer">ลบ</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
+      tbody.innerHTML = list.map(p => `
+        <tr class="hover:bg-obsidian-850/60">
+          <td class="py-3 px-3 font-mono text-royal-300">${escapeHtml(p.code)}</td>
+          <td class="py-3 px-3 font-semibold text-white">${escapeHtml(p.fullname)}</td>
+          <td class="py-3 px-3 text-slate-300">${escapeHtml(p.category === 'military_police' ? (p.rank || '-') : (p.cLevel || '-'))}</td>
+          <td class="py-3 px-3 text-slate-300">${escapeHtml(p.position ? `${p.position} / ${p.agency}` : p.agency)}</td>
+          <td class="py-3 px-3 text-right font-mono font-bold text-royal-400">${Number(p.points || 0).toLocaleString('th-TH')}</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
+            <button type="button" onclick="openPersonnelModal('${escapeHtml(p.code)}')" class="px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-royal-300 border border-obsidian-700 text-xs cursor-pointer">แก้ไข</button>
+            <button type="button" onclick="deletePersonnel('${escapeHtml(p.code)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs cursor-pointer">ลบ</button>
+          </td>
+        </tr>
+      `).join('');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
