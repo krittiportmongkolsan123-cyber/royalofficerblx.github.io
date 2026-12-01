@@ -1066,7 +1066,7 @@
           }
         }
         await saveReportRecord({ ...report, status: decision, awardedPoints, reviewedAt: new Date().toISOString() });
-        showToast(decision === 'approved' ? `อนุมัติและเพิ่ม ${awardedPoints} คะแนนแล้ว` : 'ปฏิเสธรายงานแล้ว', 'success');
+      showToast(decision === 'approved' ? `อนุมัติและเพิ่ม ${awardedPoints} คะแนนแล้ว` : 'ปฏิเสธรายงานแล้ว', 'success');
       } catch (err) { showToast('อัปเดตสถานะรายงานไม่สำเร็จ', 'error'); }
     }
 
@@ -1085,6 +1085,7 @@
         if (!p) return;
         document.getElementById('personnel-modal-title').textContent = 'แก้ไขข้อมูลข้าราชการ';
         document.getElementById('pm-editing-code').value = p.code;
+        document.getElementById('pm-code').value = p.code || '';
         document.getElementById('pm-fullname').value = p.fullname || '';
         document.getElementById('pm-category').value = p.category || 'civil';
         document.getElementById('pm-c-level').value = p.cLevel || '';
