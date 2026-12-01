@@ -1076,14 +1076,12 @@
       const errorEl = document.getElementById('admin-login-error');
       const enteredPasscode = passcodeInput.value.trim();
 
-      const validPasscodes = ['801801'];
-
-      if (validPasscodes.includes(enteredPasscode)) {
+      if (VALID_ADMIN_PASSCODES.includes(enteredPasscode)) {
         isAdminLoggedIn = true;
         errorEl.classList.add('hidden');
         closeAdminLoginModal();
         showToast('เข้าสู่ระบบผู้ดูแลสำเร็จ', 'success');
-        renderAdminReports();
+        renderAdminWorkspace();
       } else {
         errorEl.textContent = 'รหัสผ่านผู้ดูแลไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
         errorEl.classList.remove('hidden');
